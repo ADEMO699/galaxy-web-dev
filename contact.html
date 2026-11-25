@@ -3,66 +3,134 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact - Galaxy Web Dev</title>
+    <title>Contact Us | Galaxy Web Dev - Connect Directly</title>
+    <meta name="description" content="Connect with Galaxy Web Dev via WhatsApp or Instagram to discuss your next web project, get quotes, or book a consultation.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="page-transition">
-    <!-- Galaxy Background Canvas -->
+<body>
+
+    <!-- Full Viewport Video Background -->
+    <div class="video-bg-container">
+        <video class="video-bg" autoplay muted loop playsinline preload="metadata">
+            <source src="assets/video/galaxy-bg.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+        <div class="cosmic-mesh"></div>
+        <div class="noise-overlay"></div>
+    </div>
     <canvas id="galaxyCanvas"></canvas>
 
     <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <i class="fas fa-code"></i>
-                <span>Galaxy Web Dev</span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="index.html" class="nav-link" data-en="Home" data-fr="Accueil" data-ar="الرئيسية">Home</a></li>
-                <li><a href="services.html" class="nav-link" data-en="Services" data-fr="Services" data-ar="الخدمات">Services</a></li>
-                <li><a href="why-us.html" class="nav-link" data-en="Why Us" data-fr="Pourquoi Nous" data-ar="لماذا نحن">Why Us</a></li>
-                <li><a href="about.html" class="nav-link" data-en="About" data-fr="À Propos" data-ar="عننا">About</a></li>
-                <li><a href="contact.html" class="nav-link contact-btn" data-en="Contact" data-fr="Contact" data-ar="اتصل">Contact</a></li>
-            </ul>
-            <div class="language-selector">
-                <button class="lang-btn active" data-lang="en">EN</button>
-                <button class="lang-btn" data-lang="fr">FR</button>
-                <button class="lang-btn" data-lang="ar">AR</button>
-            </div>
-        </div>
-    </nav>
+    <header>
+        <nav class="navbar" id="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="logo" aria-label="Galaxy Web Dev Home">
+                    <img src="assets/images/logo.jpg" alt="Galaxy Web Logo" class="logo-img">
+                    <span class="logo-text">Galaxy Web<span class="logo-dot">.</span></span>
+                </a>
 
-    <!-- Contact Section -->
-    <section class="contact contact-page">
-        <div class="contact-info">
-            <h2 data-en="Connect With Us" data-fr="Connectez-vous Avec Nous" data-ar="تواصل معنا">Connect With Us</h2>
-            <div class="contact-methods">
-                <a href="https://wa.me/213673202503" class="contact-link" target="_blank" title="WhatsApp">
-                    <i class="fab fa-whatsapp"></i>
-                    <span>+213 673 20 25 03</span>
-                </a>
-                <a href="https://www.instagram.com/galaxyweb.dev" class="contact-link" target="_blank" title="Instagram">
-                    <i class="fab fa-instagram"></i>
-                    <span>@galaxyweb.dev</span>
-                </a>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link" data-en="Home" data-fr="Accueil" data-ar="الرئيسية">Home</a></li>
+                    <li><a href="services.html" class="nav-link" data-en="Services" data-fr="Services" data-ar="الخدمات">Services</a></li>
+                    <li><a href="why-us.html" class="nav-link" data-en="Why Us" data-fr="Pourquoi Nous" data-ar="لماذا نحن">Why Us</a></li>
+                    <li><a href="about.html" class="nav-link" data-en="About" data-fr="À Propos" data-ar="من نحن">About</a></li>
+                    <li><a href="contact.html" class="nav-link active" data-en="Contact" data-fr="Contact" data-ar="اتصل بنا">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <div class="language-selector" role="group" aria-label="Language selection">
+                        <button class="lang-btn active" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="fr">FR</button>
+                        <button class="lang-btn" data-lang="ar">AR</button>
+                    </div>
+                    <a href="contact.html" class="btn btn-nav-contact" data-en="Let's Talk" data-fr="Parlons-en" data-ar="تحدث معنا">Let's Talk</a>
+                    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
             </div>
-        </div>
-    </section>
+        </nav>
+    </header>
+
+    <main class="page-hero-padding">
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="contact-container">
+                <div class="section-tag">
+                    <i class="fas fa-paper-plane"></i>
+                    <span data-en="CONNECT DIRECTLY" data-fr="CONTACTEZ-NOUS" data-ar="تواصل مباشر">CONNECT DIRECTLY</span>
+                </div>
+                <h1 style="font-family: var(--font-heading); font-size: clamp(2.4rem, 4vw, 3.4rem); font-weight: 800; color: var(--text-pure); margin-bottom: 1rem;">
+                    <span data-en="Ready to Elevate Your" data-fr="Prêt à Propulser Votre" data-ar="مستعد لبدء مشروعك">Ready to Elevate Your</span> 
+                    <span class="gradient-text" data-en="Digital Universe?" data-fr="Univers Numérique ?" data-ar="الرقمي القادم؟">Digital Universe?</span>
+                </h1>
+                <p data-en="Let's build something phenomenal together. Chat with us directly on WhatsApp or connect through Instagram for quick consultations and custom quotes." data-fr="Bâtissons ensemble quelque chose de grandiose. Écrivez-nous directement sur WhatsApp ou Instagram pour un devis personnalisé." data-ar="دعنا نصنع شيئاً مبهراً معاً. تواصل معنا مباشرة عبر واتساب أو إنستغرام لاستشارة سريعة وعرض سعر مخصص.">Let's build something phenomenal together. Chat with us directly on WhatsApp or connect through Instagram for quick consultations and custom quotes.</p>
+
+                <div class="contact-methods">
+                    <!-- WhatsApp Priority Channel -->
+                    <a href="https://wa.me/213673202503" class="contact-card whatsapp" target="_blank" rel="noopener noreferrer">
+                        <div class="contact-card-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-card-info">
+                            <div class="contact-card-label" data-en="Instant Chat via WhatsApp" data-fr="Discussion WhatsApp Directe" data-ar="محادثة مباشرة عبر واتساب">Instant Chat via WhatsApp</div>
+                            <div class="contact-card-val">+213 673 20 25 03</div>
+                        </div>
+                    </a>
+
+                    <!-- Instagram Channel -->
+                    <a href="https://www.instagram.com/galaxyweb.dev" class="contact-card instagram" target="_blank" rel="noopener noreferrer">
+                        <div class="contact-card-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div class="contact-card-info">
+                            <div class="contact-card-label" data-en="Follow & DM on Instagram" data-fr="Suivre sur Instagram" data-ar="تابعنا على إنستغرام">Follow & DM on Instagram</div>
+                            <div class="contact-card-val">@galaxyweb.dev</div>
+                        </div>
+                    </a>
+                </div>
+
+                <div style="margin-top: 3.5rem;">
+                    <a href="https://wa.me/213673202503" class="btn btn-cosmic btn-lg" target="_blank" rel="noopener noreferrer">
+                        <span data-en="Open Direct WhatsApp Chat" data-fr="Ouvrir WhatsApp Direct" data-ar="افتح محادثة واتساب فورية">Open Direct WhatsApp Chat</span>
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-content">
-            <p data-en="© 2024 Galaxy Web Dev. All rights reserved." data-fr="© 2024 Galaxy Web Dev. Tous les droits sont réservés." data-ar="© 2024 Galaxy Web Dev. جميع الحقوق محفوظة.">© 2024 Galaxy Web Dev. All rights reserved.</p>
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <img src="assets/images/logo.jpg" alt="Galaxy Web Logo" class="logo-img">
+                    <span class="logo-text">Galaxy Web<span class="logo-dot">.</span></span>
+                </a>
+                <p data-en="© 2026 Galaxy Web Dev. All rights reserved." data-fr="© 2026 Galaxy Web Dev. Tous droits réservés." data-ar="© 2026 Galaxy Web Dev. جميع الحقوق محفوظة.">© 2026 Galaxy Web Dev. All rights reserved.</p>
+            </div>
             <div class="social-links">
-                <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
-                <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
-                <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://wa.me/213673202503" target="_blank" rel="noopener noreferrer" class="social-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.instagram.com/galaxyweb.dev" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
             </div>
         </div>
     </footer>
 
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="js/libs/lenis.min.js"></script>
+    <script src="js/libs/gsap.min.js"></script>
+    <script src="js/libs/ScrollTrigger.min.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>

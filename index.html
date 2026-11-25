@@ -3,196 +3,484 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galaxy Web Dev - Professional Web Development Services</title>
+    <title>Galaxy Web Dev | Premium Web Development & Digital Experiences</title>
+    <meta name="description" content="Galaxy Web Dev crafts cutting-edge web applications, bespoke UI/UX design, and ultra-fast digital solutions.">
+    
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+    <!-- Core Stylesheet -->
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="page-transition">
-    <!-- Galaxy Background Canvas -->
+<body>
+
+    <!-- ==========================================
+         Full Viewport Cosmic Video Background
+         ========================================== -->
+    <div class="video-bg-container">
+        <video class="video-bg" autoplay muted loop playsinline preload="metadata">
+            <source src="assets/video/galaxy-bg.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+        <div class="cosmic-mesh"></div>
+        <div class="noise-overlay"></div>
+    </div>
+
+    <!-- Interactive Stardust Particle Canvas -->
     <canvas id="galaxyCanvas"></canvas>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <i class="fas fa-code"></i>
-                <span>Galaxy Web Dev</span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="index.html" class="nav-link" data-en="Home" data-fr="Accueil" data-ar="الرئيسية">Home</a></li>
-                <li><a href="services.html" class="nav-link" data-en="Services" data-fr="Services" data-ar="الخدمات">Services</a></li>
-                <li><a href="why-us.html" class="nav-link" data-en="Why Us" data-fr="Pourquoi Nous" data-ar="لماذا نحن">Why Us</a></li>
-                <li><a href="about.html" class="nav-link" data-en="About" data-fr="À Propos" data-ar="عننا">About</a></li>
-                <li><a href="contact.html" class="nav-link contact-btn" data-en="Contact" data-fr="Contact" data-ar="اتصل">Contact</a></li>
-            </ul>
-            <div class="language-selector">
-                <button class="lang-btn active" data-lang="en">EN</button>
-                <button class="lang-btn" data-lang="fr">FR</button>
-                <button class="lang-btn" data-lang="ar">AR</button>
-            </div>
-        </div>
-    </nav>
+    <!-- ==========================================
+         Sticky Glassmorphic Navigation
+         ========================================== -->
+    <header>
+        <nav class="navbar" id="navbar">
+            <div class="nav-container">
+                <!-- Brand Logo -->
+                <a href="index.html" class="logo" aria-label="Galaxy Web Dev Home">
+                    <img src="assets/images/logo.jpg" alt="Galaxy Web Logo" class="logo-img">
+                    <span class="logo-text">Galaxy Web<span class="logo-dot">.</span></span>
+                </a>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1 data-en="Build Your Digital Presence" data-fr="Construisez Votre Présence Numérique" data-ar="بناء حضورك الرقمي">Build Your Digital Presence</h1>
-            <p data-en="Professional web development solutions for your business" data-fr="Solutions de développement web professionnel pour votre entreprise" data-ar="حلول تطوير الويب المهنية لعملك">Professional web development solutions for your business</p>
-            <button class="btn btn-primary" data-en="Get Started" data-fr="Commencer" data-ar="ابدأ" onclick="window.location.href='contact.html'">Get Started</button>
-        </div>
-        <div class="hero-background"></div>
-    </section>
+                <!-- Desktop Navigation Menu -->
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link active" data-en="Home" data-fr="Accueil" data-ar="الرئيسية">Home</a></li>
+                    <li><a href="#services" class="nav-link" data-en="Services" data-fr="Services" data-ar="الخدمات">Services</a></li>
+                    <li><a href="#why-us" class="nav-link" data-en="Why Us" data-fr="Pourquoi Nous" data-ar="لماذا نحن">Why Us</a></li>
+                    <li><a href="#about" class="nav-link" data-en="About" data-fr="À Propos" data-ar="من نحن">About</a></li>
+                    <li><a href="#contact" class="nav-link" data-en="Contact" data-fr="Contact" data-ar="اتصل بنا">Contact</a></li>
+                </ul>
 
-    <!-- Services Section -->
-    <section id="services" class="services">
-        <h2 data-en="Services" data-fr="Services" data-ar="الخدمات">Services</h2>
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-laptop-code"></i>
-                </div>
-                <h3 data-en="Web Development" data-fr="Développement Web" data-ar="تطوير الويب">Web Development</h3>
-                <p data-en="Custom websites built with modern technologies. Responsive, fast, and optimized for all devices." data-fr="Sites web personnalisés construits avec les technologies modernes. Réactif, rapide et optimisé pour tous les appareils." data-ar="مواقع ويب مخصصة مبنية بتقنيات حديثة. سريعة وسريعة وقابلة للتحديث لجميع الأجهزة.">Custom websites built with modern technologies. Responsive, fast, and optimized for all devices.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-palette"></i>
-                </div>
-                <h3 data-en="UI/UX Design" data-fr="Conception UI/UX" data-ar="تصميم واجهة المستخدم">UI/UX Design</h3>
-                <p data-en="Beautiful, user-friendly interfaces that engage your audience and drive conversions." data-fr="Des interfaces belles et conviviales qui engagent votre audience et stimulent les conversions." data-ar="واجهات جميلة وسهلة الاستخدام تجذب جمهورك وتحفز التحويلات.">Beautiful, user-friendly interfaces that engage your audience and drive conversions.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-mobile-alt"></i>
-                </div>
-                <h3 data-en="Mobile Solutions" data-fr="Solutions Mobiles" data-ar="حلول الهاتف المحمول">Mobile Solutions</h3>
-                <p data-en="Responsive designs that work perfectly on smartphones, tablets, and desktops." data-fr="Des conceptions réactives qui fonctionnent parfaitement sur les smartphones, les tablettes et les ordinateurs de bureau." data-ar="تصاميم سريعة الاستجابة تعمل بشكل مثالي على الهواتف الذكية والأجهزة اللوحية وأجهزة سطح المكتب.">Responsive designs that work perfectly on smartphones, tablets, and desktops.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-rocket"></i>
-                </div>
-                <h3 data-en="Performance" data-fr="Performance" data-ar="الأداء">Performance</h3>
-                <p data-en="Lightning-fast load times and optimized code for the best user experience." data-fr="Des temps de chargement ultra-rapides et un code optimisé pour la meilleure expérience utilisateur." data-ar="أوقات تحميل فائقة السرعة وكود محسّن لأفضل تجربة مستخدم.">Lightning-fast load times and optimized code for the best user experience.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-shield-alt"></i>
-                </div>
-                <h3 data-en="Security" data-fr="Sécurité" data-ar="الأمان">Security</h3>
-                <p data-en="Secure, reliable web solutions with modern security best practices." data-fr="Solutions web sécurisées et fiables avec les meilleures pratiques de sécurité modernes." data-ar="حلول الويب الآمنة والموثوقة مع أفضل ممارسات الأمان الحديثة.">Secure, reliable web solutions with modern security best practices.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-headset"></i>
-                </div>
-                <h3 data-en="Support" data-fr="Support" data-ar="الدعم">Support</h3>
-                <p data-en="Ongoing support and maintenance to keep your website running smoothly." data-fr="Support et maintenance continus pour maintenir votre site web en bon état." data-ar="الدعم والصيانة المستمرة للحفاظ على موقعك يعمل بسلاسة.">Ongoing support and maintenance to keep your website running smoothly.</p>
-            </div>
-        </div>
-    </section>
+                <!-- Action Controls (Language + Contact CTA) -->
+                <div class="nav-actions">
+                    <!-- Language Selector Pills -->
+                    <div class="language-selector" role="group" aria-label="Language selection">
+                        <button class="lang-btn active" data-lang="en" aria-label="English">EN</button>
+                        <button class="lang-btn" data-lang="fr" aria-label="Français">FR</button>
+                        <button class="lang-btn" data-lang="ar" aria-label="العربية">AR</button>
+                    </div>
 
-    <!-- Why Choose Us Section -->
-    <section id="why-us" class="why-us">
-        <h2 data-en="Why Choose Galaxy Web Dev" data-fr="Pourquoi Choisir Galaxy Web Dev" data-ar="لماذا اختيار Galaxy Web Dev">Why Choose Galaxy Web Dev</h2>
-        <div class="reasons-grid">
-            <div class="reason-card">
-                <div class="reason-icon">
+                    <!-- Glowing Contact Button -->
+                    <a href="#contact" class="btn btn-nav-contact" data-en="Let's Talk" data-fr="Parlons-en" data-ar="تحدث معنا">Let's Talk</a>
+
+                    <!-- Mobile Hamburger Button -->
+                    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ==========================================
+             Hero Section
+             ========================================== -->
+        <section id="home" class="hero">
+            <div class="hero-container">
+                <!-- Cosmic Status Badge -->
+                <div class="hero-badge">
+                    <span class="badge-pulse"></span>
+                    <span data-en="Next-Gen Web Architecture & Digital Design" data-fr="Architecture Web & Design Numérique Nouvelle Génération" data-ar="الجيل القادم من هندسة الويب والتصميم الرقمي">Next-Gen Web Architecture & Digital Design</span>
+                </div>
+
+                <!-- Hero Headline -->
+                <h1 class="hero-title">
+                    <span data-en="Build Your Digital Presence With" data-fr="Construisez Votre Présence Avec" data-ar="ابنِ حضورك الرقمي مع">Build Your Digital Presence With</span><br>
+                    <span class="gradient-text" data-en="Cosmic Innovation" data-fr="Innovation Cosmique" data-ar="الابتكار الكوني">Cosmic Innovation</span>
+                </h1>
+
+                <!-- Hero Subtitle -->
+                <p class="hero-desc" data-en="We engineer ultra-fast web platforms, bespoke UI/UX designs, and scalable architectures that elevate forward-thinking businesses above the competition." data-fr="Nous concevons des plateformes web ultra-rapides, des interfaces sur mesure et des architectures évolutives qui propulsent votre entreprise au sommet." data-ar="نحن نصمم منصات ويب فائقة السرعة، وواجهات مستخدم مخصصة، وبنى برمجية قابلة للتوسع ترتقي بأعمالك إلى آفاق جديدة.">We engineer ultra-fast web platforms, bespoke UI/UX designs, and scalable architectures that elevate forward-thinking businesses above the competition.</p>
+
+                <!-- Hero Call-To-Action Buttons -->
+                <div class="hero-cta">
+                    <a href="#contact" class="btn btn-cosmic btn-lg">
+                        <span data-en="Get Started" data-fr="Démarrer le Projet" data-ar="ابدأ الآن">Get Started</span>
+                        <i class="fas fa-rocket"></i>
+                    </a>
+                    <a href="#services" class="btn btn-glass-purple btn-lg">
+                        <span data-en="Explore Services" data-fr="Découvrir Nos Services" data-ar="استكشف الخدمات">Explore Services</span>
+                        <i class="fas fa-arrow-down"></i>
+                    </a>
+                </div>
+
+                <!-- Hero Feature Highlights Bar -->
+                <div class="hero-trust-bar">
+                    <div class="trust-item">
+                        <i class="fas fa-bolt"></i>
+                        <span data-en="Ultra-Fast Speed" data-fr="Vitesse Éclair" data-ar="سرعة فائقة">Ultra-Fast Speed</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span data-en="Advanced Security" data-fr="Sécurité Avancée" data-ar="أمان متقدم">Advanced Security</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-gem"></i>
+                        <span data-en="Bespoke Design" data-fr="Design Sur Mesure" data-ar="تصميم فريد">Bespoke Design</span>
+                    </div>
+                </div>
+
+                <!-- Scroll Down Indicator -->
+                <a href="#services" class="scroll-indicator" aria-label="Scroll to services">
+                    <div class="mouse-icon">
+                        <div class="mouse-wheel"></div>
+                    </div>
+                    <span data-en="SCROLL" data-fr="DÉFILER" data-ar="التمرير">SCROLL</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             Services Section
+             ========================================== -->
+        <section id="services">
+            <div class="section-header">
+                <div class="section-tag">
+                    <i class="fas fa-sparkles"></i>
+                    <span data-en="WHAT WE DELIVER" data-fr="CE QUE NOUS OFFRONS" data-ar="ما نقدمه">WHAT WE DELIVER</span>
+                </div>
+                <h2 class="section-title">
+                    <span data-en="High-Performance" data-fr="Solutions à Forte" data-ar="حلول عالية">High-Performance</span> 
+                    <span class="gradient-text" data-en="Digital Services" data-fr="Valeur Ajoutée" data-ar="الأداء والتميز">Digital Services</span>
+                </h2>
+                <p class="section-subtitle" data-en="Engineered with modern technologies, crafted with artistic precision, and built to drive tangible results for your enterprise." data-fr="Conçues avec les technologies les plus modernes, façonnées avec précision et optimisées pour générer des résultats concrets." data-ar="مبنية بأحدث التقنيات البرمجية، مصاغة بدقة فنية، ومجهزة لتحقيق نتائج ملموسة لنمو أعمالك.">Engineered with modern technologies, crafted with artistic precision, and built to drive tangible results for your enterprise.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1: Web Development -->
+                <div class="service-card">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 data-en="Web Development" data-fr="Développement Web" data-ar="تطوير الويب">Web Development</h3>
+                    <p data-en="Custom websites built with modern technologies. Highly responsive, secure, and optimized for maximum speed across all devices." data-fr="Sites web sur-mesure conçus avec les technologies modernes. Réactifs, sécurisés et optimisés pour une vitesse maximale sur tous supports." data-ar="مواقع ويب مخصصة مبنية بأحدث التقنيات. سريعة، آمنة ومتوافقة مع جميع الأجهزة والشاشات بدقة متناهية.">Custom websites built with modern technologies. Highly responsive, secure, and optimized for maximum speed across all devices.</p>
+                    <div class="service-card-footer">
+                        <a href="#contact" class="service-link">
+                            <span data-en="Learn More" data-fr="En Savoir Plus" data-ar="المزيد">Learn More</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 2: UI/UX Design -->
+                <div class="service-card">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 data-en="UI/UX Design" data-fr="Conception UI/UX" data-ar="تصميم واجهات المستخدم">UI/UX Design</h3>
+                    <p data-en="Beautiful, user-friendly interfaces that captivate your audience, reduce friction, and turn casual visitors into loyal customers." data-fr="Des interfaces captivantes et intuitives qui enchantent vos visiteurs et démultiplient vos taux de conversion." data-ar="واجهات استخدام عصرية ومريحة تجذب جمهورك وتعزز التفاعل وتضاعف معدلات التحويل والمبيعات.">Beautiful, user-friendly interfaces that captivate your audience, reduce friction, and turn casual visitors into loyal customers.</p>
+                    <div class="service-card-footer">
+                        <a href="#contact" class="service-link">
+                            <span data-en="Learn More" data-fr="En Savoir Plus" data-ar="المزيد">Learn More</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 3: Mobile Solutions -->
+                <div class="service-card">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 data-en="Mobile Solutions" data-fr="Solutions Mobiles" data-ar="حلول الهواتف الذكية">Mobile Solutions</h3>
+                    <p data-en="Fluid and adaptive experiences tailored for smartphones and tablets, guaranteeing seamless accessibility everywhere." data-fr="Expériences fluides et parfaitement adaptées aux smartphones et tablettes, assurant une ergonomie sans faille." data-ar="تصاميم مرنة ومتجاوبة تعمل بسلاسة فائقة على الهواتف الذكية والأجهزة اللوحية دون أي انقطاع.">Fluid and adaptive experiences tailored for smartphones and tablets, guaranteeing seamless accessibility everywhere.</p>
+                    <div class="service-card-footer">
+                        <a href="#contact" class="service-link">
+                            <span data-en="Learn More" data-fr="En Savoir Plus" data-ar="المزيد">Learn More</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 4: Extreme Performance -->
+                <div class="service-card">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 data-en="Performance & SEO" data-fr="Performance & SEO" data-ar="الأداء وتحسين المحركات">Performance & SEO</h3>
+                    <p data-en="Lightning-fast page load times, optimized assets, and clean code that boosts organic rankings and Google Core Web Vitals." data-fr="Temps de chargement instantanés, code ultra-léger et optimisation SEO pour dominer les résultats de recherche." data-ar="سرعة تحميل قياسية، كود نظيف ومحسّن لمعايير Google Core Web Vitals وتصدر نتائج محركات البحث.">Lightning-fast page load times, optimized assets, and clean code that boosts organic rankings and Google Core Web Vitals.</p>
+                    <div class="service-card-footer">
+                        <a href="#contact" class="service-link">
+                            <span data-en="Learn More" data-fr="En Savoir Plus" data-ar="المزيد">Learn More</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 5: Modern Security -->
+                <div class="service-card">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 data-en="Security & Reliability" data-fr="Sécurité & Fiabilité" data-ar="الأمان والموثوقية">Security & Reliability</h3>
+                    <p data-en="Enterprise-grade protection with HTTPS, modern sanitization, and data security protocols ensuring your site stays impenetrable." data-fr="Protection avancée avec HTTPS, cryptage rigoureux et protocoles de pointe pour une sérénité totale." data-ar="حماية قوية وفق المعايير العالمية مع تشفير متكامل وبروتوكولات تضمن سلامة بياناتك وموقعك دائماً.">Enterprise-grade protection with HTTPS, modern sanitization, and data security protocols ensuring your site stays impenetrable.</p>
+                    <div class="service-card-footer">
+                        <a href="#contact" class="service-link">
+                            <span data-en="Learn More" data-fr="En Savoir Plus" data-ar="المزيد">Learn More</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 6: 24/7 Dedicated Support -->
+                <div class="service-card">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 data-en="24/7 Dedicated Support" data-fr="Support Dédié 24/7" data-ar="دعم فني متواصل">24/7 Dedicated Support</h3>
+                    <p data-en="Continuous assistance, technical updates, and proactive monitoring to ensure your digital ecosystem operates with zero downtime." data-fr="Assistance continue, mises à jour techniques et surveillance proactive pour garantir une disponibilité maximale." data-ar="متابعة مستمرة وصيانة دورية ودعم فني متاح على مدار الساعة للحفاظ على استقرار وكفاءة موقعك.">Continuous assistance, technical updates, and proactive monitoring to ensure your digital ecosystem operates with zero downtime.</p>
+                    <div class="service-card-footer">
+                        <a href="#contact" class="service-link">
+                            <span data-en="Learn More" data-fr="En Savoir Plus" data-ar="المزيد">Learn More</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             Why Choose Us Section
+             ========================================== -->
+        <section id="why-us">
+            <div class="section-header">
+                <div class="section-tag">
                     <i class="fas fa-star"></i>
+                    <span data-en="THE COSMIC ADVANTAGE" data-fr="L'AVANTAGE MAJEUR" data-ar="الميزة الفريدة">THE COSMIC ADVANTAGE</span>
                 </div>
-                <h3 data-en="Expert Team" data-fr="Équipe d'Experts" data-ar="فريق الخبراء">Expert Team</h3>
-                <p data-en="Our experienced developers stay up-to-date with the latest web technologies and best practices." data-fr="Nos développeurs expérimentés restent à jour avec les dernières technologies Web et les meilleures pratiques." data-ar="يبقى مطورونا ذوو الخبرة على اطلاع دائم بأحدث تقنيات الويب وأفضل الممارسات.">Our experienced developers stay up-to-date with the latest web technologies and best practices.</p>
+                <h2 class="section-title">
+                    <span data-en="Why Visionaries Choose" data-fr="Pourquoi Choisir" data-ar="لماذا يختارنا">Why Visionaries Choose</span> 
+                    <span class="gradient-text" data-en="Galaxy Web Dev" data-fr="Galaxy Web Dev" data-ar="Galaxy Web Dev">Galaxy Web Dev</span>
+                </h2>
+                <p class="section-subtitle" data-en="We blend architectural discipline with artistic craftsmanship to deliver solutions that outperform your highest expectations." data-fr="Nous combinons discipline technique et créativité sans limite pour concrétiser des projets d'exception." data-ar="نمزج بين الانضباط الهندسي والإبداع الفني لنقدم لك حلولاً تتجاوز أعلى تطلعاتك.">We blend architectural discipline with artistic craftsmanship to deliver solutions that outperform your highest expectations.</p>
             </div>
-            <div class="reason-card">
-                <div class="reason-icon">
-                    <i class="fas fa-bolt"></i>
-                </div>
-                <h3 data-en="Fast Delivery" data-fr="Livraison Rapide" data-ar="التسليم السريع">Fast Delivery</h3>
-                <p data-en="We work efficiently without compromising quality, delivering your project on time every time." data-fr="Nous travaillons efficacement sans compromettre la qualité, livrant votre projet à temps à chaque fois." data-ar="نعمل بكفاءة دون المساس بالجودة، مما يضمن تسليم مشروعك في الوقت المحدد.">We work efficiently without compromising quality, delivering your project on time every time.</p>
-            </div>
-            <div class="reason-card">
-                <div class="reason-icon">
-                    <i class="fas fa-handshake"></i>
-                </div>
-                <h3 data-en="Client Focus" data-fr="Orientation Client" data-ar="تركيز العميل">Client Focus</h3>
-                <p data-en="Your success is our success. We listen to your needs and tailor solutions specifically for you." data-fr="Votre succès est notre succès. Nous écoutons vos besoins et adaptons les solutions spécifiquement pour vous." data-ar="نجاحك هو نجاحنا. نستمع إلى احتياجاتك ونخصص الحلول خصيصا لك.">Your success is our success. We listen to your needs and tailor solutions specifically for you.</p>
-            </div>
-            <div class="reason-card">
-                <div class="reason-icon">
-                    <i class="fas fa-chart-line"></i>
-                </div>
-                <h3 data-en="Results Driven" data-fr="Orienté Résultats" data-ar="مدفوع بالنتائج">Results Driven</h3>
-                <p data-en="We create websites that convert visitors into customers and drive measurable business growth." data-fr="Nous créons des sites web qui convertissent les visiteurs en clients et génèrent une croissance commerciale mesurable." data-ar="نحن ننشئ مواقع ويب تحول الزوار إلى عملاء وتدفع نمو الأعمال القابل للقياس.">We create websites that convert visitors into customers and drive measurable business growth.</p>
-            </div>
-            <div class="reason-card">
-                <div class="reason-icon">
-                    <i class="fas fa-cogs"></i>
-                </div>
-                <h3 data-en="Scalable Solutions" data-fr="Solutions Évolutives" data-ar="حلول قابلة للتوسع">Scalable Solutions</h3>
-                <p data-en="Build your site today knowing it can grow with your business tomorrow without limitations." data-fr="Construisez votre site aujourd'hui en sachant qu'il peut croître avec votre entreprise demain sans limitations." data-ar="بناء موقعك اليوم مع معرفة أنه يمكن أن ينمو مع عملك غدا دون قيود.">Build your site today knowing it can grow with your business tomorrow without limitations.</p>
-            </div>
-            <div class="reason-card">
-                <div class="reason-icon">
-                    <i class="fas fa-award"></i>
-                </div>
-                <h3 data-en="Quality Assured" data-fr="Qualité Garantie" data-ar="جودة مضمونة">Quality Assured</h3>
-                <p data-en="Rigorous testing and quality control ensure your website is perfect before launch and beyond." data-fr="Les tests rigoureux et le contrôle de la qualité garantissent que votre site Web est parfait avant et après le lancement." data-ar="الاختبار الدقيق ومراقبة الجودة تضمن أن موقعك مثالي قبل الإطلاق وما بعده.">Rigorous testing and quality control ensure your website is perfect before launch and beyond.</p>
-            </div>
-        </div>
-    </section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="about-content">
-            <h2 data-en="About Galaxy Web Dev" data-fr="À Propos de Galaxy Web Dev" data-ar="عن Galaxy Web Dev">About Galaxy Web Dev</h2>
-            <p data-en="We're a passionate team of web developers dedicated to creating stunning, functional websites that help your business grow. With years of experience in modern web technologies, we deliver solutions that exceed expectations." data-fr="Nous sommes une équipe passionnée de développeurs Web dédiée à la création de sites Web époustouflants et fonctionnels qui aident votre entreprise à croître. Avec des années d'expérience en technologies Web modernes, nous offrons des solutions qui dépassent les attentes." data-ar="نحن فريق متحمس من مطوري الويب مكرسون لإنشاء مواقع ويب مذهلة وفعالة تساعد عملك على النمو. مع سنوات من الخبرة في تقنيات الويب الحديثة، نقدم حلولاً تتجاوز التوقعات.">We're a passionate team of web developers dedicated to creating stunning, functional websites that help your business grow. With years of experience in modern web technologies, we deliver solutions that exceed expectations.</p>
-            <div class="stats">
-                <div class="stat">
-                    <h4>50+</h4>
-                    <p data-en="Projects Completed" data-fr="Projets Complétés" data-ar="المشاريع المكتملة">Projects Completed</p>
+            <div class="reasons-grid">
+                <!-- Reason 1 -->
+                <div class="reason-card">
+                    <div class="reason-header">
+                        <div class="reason-icon">
+                            <i class="fas fa-user-astronaut"></i>
+                        </div>
+                        <span class="reason-badge">01</span>
+                    </div>
+                    <h3 data-en="Elite Engineering Team" data-fr="Équipe d'Ingénieurs Élite" data-ar="فريق هندسي نخبوي">Elite Engineering Team</h3>
+                    <p data-en="Our seasoned developers stay ahead of industry standards, mastering modern frameworks, animations, and high-performance algorithms." data-fr="Nos développeurs chevronnés maîtrisent les frameworks de pointe, les animations fluides et l'optimisation extrême." data-ar="نخبة من المطورين ذوي الخبرة الواسعة في أحدث تقنيات الويب، والأنيميشن الاحترافي، وهندسة البرمجيات.">Our seasoned developers stay ahead of industry standards, mastering modern frameworks, animations, and high-performance algorithms.</p>
                 </div>
-                <div class="stat">
-                    <h4>40+</h4>
-                    <p data-en="Happy Clients" data-fr="Clients Satisfaits" data-ar="عملاء سعداء">Happy Clients</p>
+
+                <!-- Reason 2 -->
+                <div class="reason-card">
+                    <div class="reason-header">
+                        <div class="reason-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <span class="reason-badge">02</span>
+                    </div>
+                    <h3 data-en="Rapid & Precise Delivery" data-fr="Livraison Rapide & Précise" data-ar="تسليم سريع ودقيق">Rapid & Precise Delivery</h3>
+                    <p data-en="Agile workflows and streamlined execution ensure rapid turnarounds without ever sacrificing pristine code quality or aesthetics." data-fr="Des processus agiles et une exécution millimétrée garantissant des délais respectés sans compromis sur la qualité." data-ar="منهجيات عمل مرنة وتنفيذ دقيق يضمنان تسليم مشروعك في أسرع وقت مع الحفاظ على أعلى معايير الجودة.">Agile workflows and streamlined execution ensure rapid turnarounds without ever sacrificing pristine code quality or aesthetics.</p>
                 </div>
-                <div class="stat">
-                    <h4>5+</h4>
-                    <p data-en="Years Experience" data-fr="Ans d'Expérience" data-ar="سنوات من الخبرة">Years Experience</p>
+
+                <!-- Reason 3 -->
+                <div class="reason-card">
+                    <div class="reason-header">
+                        <div class="reason-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <span class="reason-badge">03</span>
+                    </div>
+                    <h3 data-en="Client-Centric Synergy" data-fr="Partenariat Sur-Mesure" data-ar="تركيز كامل على العميل">Client-Centric Synergy</h3>
+                    <p data-en="Your business objectives dictate our strategy. We listen attentively and craft bespoke digital experiences tailored to your audience." data-fr="Vos objectifs orientent notre stratégie. Nous façonnons des solutions sur-mesure répondant exactement à vos ambitions." data-ar="أهدافك هي بوصلتنا. نستمع باهتمام ونبني حلولاً مصممة خصيصاً لتناسب احتياجات عملائك وتحقق طموحاتك.">Your business objectives dictate our strategy. We listen attentively and craft bespoke digital experiences tailored to your audience.</p>
+                </div>
+
+                <!-- Reason 4 -->
+                <div class="reason-card">
+                    <div class="reason-header">
+                        <div class="reason-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <span class="reason-badge">04</span>
+                    </div>
+                    <h3 data-en="ROI & Results Driven" data-fr="Orientation Résultats & ROI" data-ar="نتائج وعوائد استثمارية">ROI & Results Driven</h3>
+                    <p data-en="We construct platforms geared for high conversion rates, seamless user retention, and accelerated commercial expansion." data-fr="Nous créons des plateformes optimisées pour générer des leads qualifiés et accélérer votre croissance commerciale." data-ar="نصنع مواقع مجهزة خصيصاً لجذب العملاء وزيادة المبيعات وتحقيق نمو اقتصادي متصاعد وملموس.">We construct platforms geared for high conversion rates, seamless user retention, and accelerated commercial expansion.</p>
+                </div>
+
+                <!-- Reason 5 -->
+                <div class="reason-card">
+                    <div class="reason-header">
+                        <div class="reason-icon">
+                            <i class="fas fa-cubes"></i>
+                        </div>
+                        <span class="reason-badge">05</span>
+                    </div>
+                    <h3 data-en="Scalable Cloud Architecture" data-fr="Architecture Évolutive" data-ar="بنية قابلة للتوسع">Scalable Cloud Architecture</h3>
+                    <p data-en="Future-proof infrastructure ready to scale effortlessly as your visitor volume and transactions expand into millions." data-fr="Des infrastructures modernes capables d'absorber une forte montée en charge sans ralentissement ni faille." data-ar="بنية برمجية وسحابية جاهزة للنمو مع مشروعك بسلاسة وقادرة على استقبال ملايين الزوار والمعاملات.">Future-proof infrastructure ready to scale effortlessly as your visitor volume and transactions expand into millions.</p>
+                </div>
+
+                <!-- Reason 6 -->
+                <div class="reason-card">
+                    <div class="reason-header">
+                        <div class="reason-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <span class="reason-badge">06</span>
+                    </div>
+                    <h3 data-en="Uncompromising Quality" data-fr="Qualité Intransigeante" data-ar="جودة لا تقبل المساومة">Uncompromising Quality</h3>
+                    <p data-en="Rigorous automated audits, multi-device testing, and pixel-perfect polish ensure your launch is flawless from day one." data-fr="Audits exhaustifs, tests multi-terminaux et finition millimétrée pour un lancement impeccable dès le premier jour." data-ar="اختبارات شاملة وتدقيق صارم لضمان ظهور موقعك بأبهى حلة وخلوه من أي أخطاء من اللحظة الأولى.">Rigorous automated audits, multi-device testing, and pixel-perfect polish ensure your launch is flawless from day one.</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="contact-info">
-            <h2 data-en="Connect With Us" data-fr="Connectez-vous Avec Nous" data-ar="تواصل معنا">Connect With Us</h2>
-            <div class="contact-methods">
-                <a href="https://wa.me/213673202503" class="contact-link" target="_blank" title="WhatsApp">
-                    <i class="fab fa-whatsapp"></i>
-                    <span>+213 673 20 25 03</span>
-                </a>
-                <a href="https://www.instagram.com/galaxyweb.dev" class="contact-link" target="_blank" title="Instagram">
-                    <i class="fab fa-instagram"></i>
-                    <span>@galaxyweb.dev</span>
-                </a>
+        <!-- ==========================================
+             About Section & Live Stats
+             ========================================== -->
+        <section id="about">
+            <div class="about-box">
+                <div class="about-grid">
+                    <div class="about-content">
+                        <div class="section-tag">
+                            <i class="fas fa-compass"></i>
+                            <span data-en="OUR STORY" data-fr="NOTRE HISTOIRE" data-ar="قصتنا">OUR STORY</span>
+                        </div>
+                        <h2>
+                            <span data-en="Forging Digital Horizons at" data-fr="Repousser les Frontières du Web avec" data-ar="نرسم آفاق الويب مع">Forging Digital Horizons at</span><br>
+                            <span class="gradient-text" data-en="Galaxy Web Dev" data-fr="Galaxy Web Dev" data-ar="Galaxy Web Dev">Galaxy Web Dev</span>
+                        </h2>
+                        <p data-en="We are a multidisciplinary studio of digital artisans, developers, and designers united by a single mission: crafting extraordinary web platforms that leave an indelible mark on the digital universe." data-fr="Nous sommes un collectif passionné de créateurs et développeurs unis par une même mission : bâtir des expériences numériques inoubliables qui captivent et convertissent." data-ar="نحن فريق شغوف من المطورين والمصممين يجمعنا هدف واحد: ابتكار منصات وتجارب ويب استثنائية تصنع فارقاً حقيقياً في العالم الرقمي.">We are a multidisciplinary studio of digital artisans, developers, and designers united by a single mission: crafting extraordinary web platforms that leave an indelible mark on the digital universe.</p>
+                        
+                        <!-- Animated Numbers Cluster -->
+                        <div class="stats">
+                            <div class="stat">
+                                <h4>50+</h4>
+                                <p data-en="Projects Shipped" data-fr="Projets Livrés" data-ar="مشروعاً منجزاً">Projects Shipped</p>
+                            </div>
+                            <div class="stat">
+                                <h4>40+</h4>
+                                <p data-en="Happy Clients" data-fr="Clients Satisfaits" data-ar="عميل راضٍ">Happy Clients</p>
+                            </div>
+                            <div class="stat">
+                                <h4>5+</h4>
+                                <p data-en="Years Experience" data-fr="Ans d'Expertise" data-ar="سنوات خبرة">Years Experience</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Side Highlight Badges -->
+                    <div class="about-side">
+                        <div class="about-card-mini">
+                            <i class="fas fa-code-branch"></i>
+                            <div>
+                                <h5 data-en="Modern Stack" data-fr="Stack Moderne" data-ar="أحدث التقنيات">Modern Stack</h5>
+                                <span data-en="GSAP, HTML5, CSS3, modern JavaScript, and high-performance cloud tools." data-fr="GSAP, HTML5, CSS3, JavaScript moderne et outils cloud." data-ar="تقنيات GSAP، أحدث معايير الويب والسحابة.">GSAP, HTML5, CSS3, modern JavaScript, and high-performance cloud tools.</span>
+                            </div>
+                        </div>
+                        <div class="about-card-mini">
+                            <i class="fas fa-wand-magic-sparkles"></i>
+                            <div>
+                                <h5 data-en="Bespoke Aesthetics" data-fr="Esthétique Raffinée" data-ar="جماليات فائقة">Bespoke Aesthetics</h5>
+                                <span data-en="Custom-designed interfaces with cosmic dark & purple luminescence." data-fr="Interfaces personnalisées aux tons cosmiques noirs et violets." data-ar="تصاميم مخصصة بأناقة اللون الأسود والبنفسجي المضيء.">Custom-designed interfaces with cosmic dark & purple luminescence.</span>
+                            </div>
+                        </div>
+                        <div class="about-card-mini">
+                            <i class="fas fa-trophy"></i>
+                            <div>
+                                <h5 data-en="100% Satisfaction" data-fr="100% Satisfaction" data-ar="رضا تام 100%">100% Satisfaction</h5>
+                                <span data-en="Relentless commitment to excellence until your vision is fully realized." data-fr="Engagement absolu jusqu'à la concrétisation parfaite de votre vision." data-ar="التزام كامل حتى يتحقق مشروعك بأعلى درجات الإتقان.">Relentless commitment to excellence until your vision is fully realized.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Footer -->
+        <!-- ==========================================
+             Contact Section (Instant Direct Connect)
+             ========================================== -->
+        <section id="contact">
+            <div class="contact-container">
+                <div class="section-tag">
+                    <i class="fas fa-paper-plane"></i>
+                    <span data-en="CONNECT DIRECTLY" data-fr="CONTACTEZ-NOUS" data-ar="تواصل مباشر">CONNECT DIRECTLY</span>
+                </div>
+                <h2>
+                    <span data-en="Ready to Elevate Your" data-fr="Prêt à Propulser Votre" data-ar="مستعد لبدء مشروعك">Ready to Elevate Your</span> 
+                    <span class="gradient-text" data-en="Digital World?" data-fr="Univers Numérique ?" data-ar="الرقمي القادم؟">Digital World?</span>
+                </h2>
+                <p data-en="Let's build something phenomenal together. Chat with us directly on WhatsApp or connect through Instagram for quick consultations and custom quotes." data-fr="Bâtissons ensemble quelque chose de grandiose. Écrivez-nous directement sur WhatsApp ou Instagram pour un devis personnalisé." data-ar="دعنا نصنع شيئاً مبهراً معاً. تواصل معنا مباشرة عبر واتساب أو إنستغرام لاستشارة سريعة وعرض سعر مخصص.">Let's build something phenomenal together. Chat with us directly on WhatsApp or connect through Instagram for quick consultations and custom quotes.</p>
+
+                <div class="contact-methods">
+                    <!-- WhatsApp Priority Channel -->
+                    <a href="https://wa.me/213673202503" class="contact-card whatsapp" target="_blank" rel="noopener noreferrer">
+                        <div class="contact-card-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-card-info">
+                            <div class="contact-card-label" data-en="Instant Chat via WhatsApp" data-fr="Discussion WhatsApp Directe" data-ar="محادثة مباشرة عبر واتساب">Instant Chat via WhatsApp</div>
+                            <div class="contact-card-val">+213 673 20 25 03</div>
+                        </div>
+                    </a>
+
+                    <!-- Instagram Channel -->
+                    <a href="https://www.instagram.com/galaxyweb.dev" class="contact-card instagram" target="_blank" rel="noopener noreferrer">
+                        <div class="contact-card-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div class="contact-card-info">
+                            <div class="contact-card-label" data-en="Follow & DM on Instagram" data-fr="Suivre sur Instagram" data-ar="تابعنا على إنستغرام">Follow & DM on Instagram</div>
+                            <div class="contact-card-val">@galaxyweb.dev</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================
+         Footer
+         ========================================== -->
     <footer class="footer">
         <div class="footer-content">
-            <p data-en="© 2024 Galaxy Web Dev. All rights reserved." data-fr="© 2024 Galaxy Web Dev. Tous les droits sont réservés." data-ar="© 2024 Galaxy Web Dev. جميع الحقوق محفوظة.">© 2024 Galaxy Web Dev. All rights reserved.</p>
+            <div class="footer-brand">
+                <a href="index.html" class="logo" aria-label="Galaxy Web Dev Home">
+                    <img src="assets/images/logo.jpg" alt="Galaxy Web Logo" class="logo-img">
+                    <span class="logo-text">Galaxy Web<span class="logo-dot">.</span></span>
+                </a>
+                <p data-en="© 2026 Galaxy Web Dev. All rights reserved. Crafted for the future." data-fr="© 2026 Galaxy Web Dev. Tous droits réservés. Façonné pour le futur." data-ar="© 2026 Galaxy Web Dev. جميع الحقوق محفوظة. صُمم للمستقبل.">© 2026 Galaxy Web Dev. All rights reserved. Crafted for the future.</p>
+            </div>
+
+            <!-- Social Links -->
             <div class="social-links">
-                <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
-                <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
-                <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://wa.me/213673202503" target="_blank" rel="noopener noreferrer" class="social-btn" title="WhatsApp" aria-label="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://www.instagram.com/galaxyweb.dev" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub" aria-label="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
             </div>
         </div>
     </footer>
 
+    <!-- Back to Top Floating Action Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ==========================================
+         Scripts: Lenis, GSAP, and Custom Engine
+         ========================================== -->
+    <script src="js/libs/lenis.min.js"></script>
+    <script src="js/libs/gsap.min.js"></script>
+    <script src="js/libs/ScrollTrigger.min.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>

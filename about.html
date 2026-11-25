@@ -3,71 +3,155 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About - Galaxy Web Dev</title>
+    <title>About Us | Galaxy Web Dev - Digital Artisans & Engineers</title>
+    <meta name="description" content="Learn about Galaxy Web Dev, our vision, mission, and the expert engineering team building next-generation web applications.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="page-transition">
-    <!-- Galaxy Background Canvas -->
+<body>
+
+    <!-- Full Viewport Video Background -->
+    <div class="video-bg-container">
+        <video class="video-bg" autoplay muted loop playsinline preload="metadata">
+            <source src="assets/video/galaxy-bg.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+        <div class="cosmic-mesh"></div>
+        <div class="noise-overlay"></div>
+    </div>
     <canvas id="galaxyCanvas"></canvas>
 
     <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <i class="fas fa-code"></i>
-                <span>Galaxy Web Dev</span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="index.html" class="nav-link" data-en="Home" data-fr="Accueil" data-ar="الرئيسية">Home</a></li>
-                <li><a href="services.html" class="nav-link" data-en="Services" data-fr="Services" data-ar="الخدمات">Services</a></li>
-                <li><a href="why-us.html" class="nav-link" data-en="Why Us" data-fr="Pourquoi Nous" data-ar="لماذا نحن">Why Us</a></li>
-                <li><a href="about.html" class="nav-link" data-en="About" data-fr="À Propos" data-ar="عننا">About</a></li>
-                <li><a href="contact.html" class="nav-link contact-btn" data-en="Contact" data-fr="Contact" data-ar="اتصل">Contact</a></li>
-            </ul>
-            <div class="language-selector">
-                <button class="lang-btn active" data-lang="en">EN</button>
-                <button class="lang-btn" data-lang="fr">FR</button>
-                <button class="lang-btn" data-lang="ar">AR</button>
-            </div>
-        </div>
-    </nav>
+    <header>
+        <nav class="navbar" id="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="logo" aria-label="Galaxy Web Dev Home">
+                    <img src="assets/images/logo.jpg" alt="Galaxy Web Logo" class="logo-img">
+                    <span class="logo-text">Galaxy Web<span class="logo-dot">.</span></span>
+                </a>
 
-    <!-- About Section -->
-    <section class="about about-page">
-        <div class="about-content">
-            <h2 data-en="About Galaxy Web Dev" data-fr="À Propos de Galaxy Web Dev" data-ar="عن Galaxy Web Dev">About Galaxy Web Dev</h2>
-            <p data-en="We're a passionate team of web developers dedicated to creating stunning, functional websites that help your business grow. With years of experience in modern web technologies, we deliver solutions that exceed expectations." data-fr="Nous sommes une équipe passionnée de développeurs Web dédiée à la création de sites Web époustouflants et fonctionnels qui aident votre entreprise à croître. Avec des années d'expérience en technologies Web modernes, nous offrons des solutions qui dépassent les attentes." data-ar="نحن فريق متحمس من مطوري الويب مكرسون لإنشاء مواقع ويب مذهلة وفعالة تساعد عملك على النمو. مع سنوات من الخبرة في تقنيات الويب الحديثة، نقدم حلولاً تتجاوز التوقعات.">We're a passionate team of web developers dedicated to creating stunning, functional websites that help your business grow. With years of experience in modern web technologies, we deliver solutions that exceed expectations.</p>
-            <div class="stats">
-                <div class="stat">
-                    <h4>50+</h4>
-                    <p data-en="Projects Completed" data-fr="Projets Complétés" data-ar="المشاريع المكتملة">Projects Completed</p>
-                </div>
-                <div class="stat">
-                    <h4>40+</h4>
-                    <p data-en="Happy Clients" data-fr="Clients Satisfaits" data-ar="عملاء سعداء">Happy Clients</p>
-                </div>
-                <div class="stat">
-                    <h4>5+</h4>
-                    <p data-en="Years Experience" data-fr="Ans d'Expérience" data-ar="سنوات من الخبرة">Years Experience</p>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link" data-en="Home" data-fr="Accueil" data-ar="الرئيسية">Home</a></li>
+                    <li><a href="services.html" class="nav-link" data-en="Services" data-fr="Services" data-ar="الخدمات">Services</a></li>
+                    <li><a href="why-us.html" class="nav-link" data-en="Why Us" data-fr="Pourquoi Nous" data-ar="لماذا نحن">Why Us</a></li>
+                    <li><a href="about.html" class="nav-link active" data-en="About" data-fr="À Propos" data-ar="من نحن">About</a></li>
+                    <li><a href="contact.html" class="nav-link" data-en="Contact" data-fr="Contact" data-ar="اتصل بنا">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <div class="language-selector" role="group" aria-label="Language selection">
+                        <button class="lang-btn active" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="fr">FR</button>
+                        <button class="lang-btn" data-lang="ar">AR</button>
+                    </div>
+                    <a href="contact.html" class="btn btn-nav-contact" data-en="Let's Talk" data-fr="Parlons-en" data-ar="تحدث معنا">Let's Talk</a>
+                    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                        <span></span><span></span><span></span>
+                    </button>
                 </div>
             </div>
-        </div>
-    </section>
+        </nav>
+    </header>
+
+    <main class="page-hero-padding">
+        <!-- About Section & Live Stats -->
+        <section id="about">
+            <div class="about-box">
+                <div class="about-grid">
+                    <div class="about-content">
+                        <div class="section-tag">
+                            <i class="fas fa-compass"></i>
+                            <span data-en="OUR STORY" data-fr="NOTRE HISTOIRE" data-ar="قصتنا">OUR STORY</span>
+                        </div>
+                        <h1 style="font-family: var(--font-heading); font-size: clamp(2.4rem, 4vw, 3.2rem); font-weight: 800; color: var(--text-pure); margin-bottom: 1.5rem; line-height: 1.2;">
+                            <span data-en="Pioneering New Dimensions at" data-fr="Pionniers du Web Moderne avec" data-ar="رواد في الفضاء الرقمي مع">Pioneering New Dimensions at</span><br>
+                            <span class="gradient-text" data-en="Galaxy Web Dev" data-fr="Galaxy Web Dev" data-ar="Galaxy Web Dev">Galaxy Web Dev</span>
+                        </h1>
+                        <p data-en="We are a multidisciplinary studio of digital artisans, developers, and designers united by a single mission: crafting extraordinary web platforms that leave an indelible mark on the digital universe." data-fr="Nous sommes un collectif passionné de créateurs et développeurs unis par une même mission : bâtir des expériences numériques inoubliables qui captivent et convertissent." data-ar="نحن فريق شغوف من المطورين والمصممين يجمعنا هدف واحد: ابتكار منصات وتجارب ويب استثنائية تصنع فارقاً حقيقياً في العالم الرقمي.">We are a multidisciplinary studio of digital artisans, developers, and designers united by a single mission: crafting extraordinary web platforms that leave an indelible mark on the digital universe.</p>
+                        
+                        <!-- Animated Numbers Cluster -->
+                        <div class="stats">
+                            <div class="stat">
+                                <h4>50+</h4>
+                                <p data-en="Projects Shipped" data-fr="Projets Livrés" data-ar="مشروعاً منجزاً">Projects Shipped</p>
+                            </div>
+                            <div class="stat">
+                                <h4>40+</h4>
+                                <p data-en="Happy Clients" data-fr="Clients Satisfaits" data-ar="عميل راضٍ">Happy Clients</p>
+                            </div>
+                            <div class="stat">
+                                <h4>5+</h4>
+                                <p data-en="Years Experience" data-fr="Ans d'Expertise" data-ar="سنوات خبرة">Years Experience</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Side Highlight Badges -->
+                    <div class="about-side">
+                        <div class="about-card-mini">
+                            <i class="fas fa-code-branch"></i>
+                            <div>
+                                <h5 data-en="Modern Stack" data-fr="Stack Moderne" data-ar="أحدث التقنيات">Modern Stack</h5>
+                                <span data-en="GSAP, HTML5, CSS3, modern JavaScript, and high-performance cloud tools." data-fr="GSAP, HTML5, CSS3, JavaScript moderne et outils cloud." data-ar="تقنيات GSAP، أحدث معايير الويب والسحابة.">GSAP, HTML5, CSS3, modern JavaScript, and high-performance cloud tools.</span>
+                            </div>
+                        </div>
+                        <div class="about-card-mini">
+                            <i class="fas fa-wand-magic-sparkles"></i>
+                            <div>
+                                <h5 data-en="Bespoke Aesthetics" data-fr="Esthétique Raffinée" data-ar="جماليات فائقة">Bespoke Aesthetics</h5>
+                                <span data-en="Custom-designed interfaces with cosmic dark & purple luminescence." data-fr="Interfaces personnalisées aux tons cosmiques noirs et violets." data-ar="تصاميم مخصصة بأناقة اللون الأسود والبنفسجي المضيء.">Custom-designed interfaces with cosmic dark & purple luminescence.</span>
+                            </div>
+                        </div>
+                        <div class="about-card-mini">
+                            <i class="fas fa-trophy"></i>
+                            <div>
+                                <h5 data-en="100% Satisfaction" data-fr="100% Satisfaction" data-ar="رضا تام 100%">100% Satisfaction</h5>
+                                <span data-en="Relentless commitment to excellence until your vision is fully realized." data-fr="Engagement absolu jusqu'à la concrétisation parfaite de votre vision." data-ar="التزام كامل حتى يتحقق مشروعك بأعلى درجات الإتقان.">Relentless commitment to excellence until your vision is fully realized.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 4.5rem; text-align: center;">
+                <a href="contact.html" class="btn btn-cosmic btn-lg">
+                    <span data-en="Collaborate With Us" data-fr="Collaborer Avec Nous" data-ar="ابدأ التعاون معنا">Collaborate With Us</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-content">
-            <p data-en="© 2024 Galaxy Web Dev. All rights reserved." data-fr="© 2024 Galaxy Web Dev. Tous les droits sont réservés." data-ar="© 2024 Galaxy Web Dev. جميع الحقوق محفوظة.">© 2024 Galaxy Web Dev. All rights reserved.</p>
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <img src="assets/images/logo.jpg" alt="Galaxy Web Logo" class="logo-img">
+                    <span class="logo-text">Galaxy Web<span class="logo-dot">.</span></span>
+                </a>
+                <p data-en="© 2026 Galaxy Web Dev. All rights reserved." data-fr="© 2026 Galaxy Web Dev. Tous droits réservés." data-ar="© 2026 Galaxy Web Dev. جميع الحقوق محفوظة.">© 2026 Galaxy Web Dev. All rights reserved.</p>
+            </div>
             <div class="social-links">
-                <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
-                <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
-                <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://wa.me/213673202503" target="_blank" rel="noopener noreferrer" class="social-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.instagram.com/galaxyweb.dev" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
             </div>
         </div>
     </footer>
 
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="js/libs/lenis.min.js"></script>
+    <script src="js/libs/gsap.min.js"></script>
+    <script src="js/libs/ScrollTrigger.min.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>
