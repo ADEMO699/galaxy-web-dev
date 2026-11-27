@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Galaxy Web Dev - Premium Black & Purple Cosmic Theme
+   Galaxy Web Dev - Premium Obsidian Black & Platinum Theme
    Enhanced with Lenis Smooth Scroll, GSAP Interactions & Ultra-Modern UI
    ========================================================================== */
 
@@ -7,23 +7,23 @@
 
 /* --- CSS Variables & Design Tokens --- */
 :root {
-    /* Color Palette: Obsidian Black & Neon Violet */
-    --bg-base: #030008;
-    --bg-deep: #06020e;
-    --bg-surface: #0c051a;
-    --bg-card: rgba(16, 8, 32, 0.65);
-    --bg-card-hover: rgba(26, 12, 52, 0.82);
-    --bg-glass: rgba(18, 10, 36, 0.45);
-    --bg-glass-strong: rgba(10, 4, 22, 0.85);
+    /* Color Palette: Obsidian Dark Black & Platinum */
+    --bg-base: #000000;
+    --bg-deep: #050505;
+    --bg-surface: #0a0a0a;
+    --bg-card: rgba(16, 16, 16, 0.75);
+    --bg-card-hover: rgba(26, 26, 26, 0.88);
+    --bg-glass: rgba(14, 14, 14, 0.6);
+    --bg-glass-strong: rgba(8, 8, 8, 0.94);
 
-    /* Purple & Violet Hierarchy */
-    --primary: #9d4edd;
-    --primary-bright: #c084fc;
-    --primary-light: #e0aaff;
-    --primary-deep: #6a0dad;
-    --secondary: #7928ca;
-    --accent-glow: #a855f7;
-    --neon-pink: #d946ef;
+    /* Monochromatic Platinum & Chrome Hierarchy */
+    --primary: #ffffff;
+    --primary-bright: #f8fafc;
+    --primary-light: #e2e8f0;
+    --primary-deep: #94a3b8;
+    --secondary: #64748b;
+    --accent-glow: rgba(255, 255, 255, 0.85);
+    --neon-pink: #ffffff;
     
     /* Text Hierarchy */
     --text-pure: #ffffff;
@@ -33,16 +33,16 @@
     --text-dim: #64748b;
 
     /* Borders & Outlines */
-    --border-subtle: rgba(168, 85, 247, 0.16);
-    --border-medium: rgba(192, 132, 252, 0.28);
-    --border-bright: rgba(224, 170, 255, 0.55);
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --border-medium: rgba(255, 255, 255, 0.2);
+    --border-bright: rgba(255, 255, 255, 0.45);
 
     /* Cosmic Glow Shadows */
-    --glow-sm: 0 0 15px rgba(157, 78, 221, 0.35);
-    --glow-md: 0 0 30px rgba(157, 78, 221, 0.45), 0 0 60px rgba(121, 40, 202, 0.25);
-    --glow-lg: 0 0 45px rgba(192, 132, 252, 0.55), 0 0 90px rgba(121, 40, 202, 0.35);
-    --glow-btn: 0 10px 35px -5px rgba(157, 78, 221, 0.6), 0 0 20px rgba(192, 132, 252, 0.4);
-    --shadow-card: 0 20px 50px -15px rgba(0, 0, 0, 0.8), 0 0 30px -10px rgba(121, 40, 202, 0.15);
+    --glow-sm: 0 0 15px rgba(255, 255, 255, 0.15);
+    --glow-md: 0 0 30px rgba(255, 255, 255, 0.25), 0 0 60px rgba(255, 255, 255, 0.08);
+    --glow-lg: 0 0 45px rgba(255, 255, 255, 0.35), 0 0 90px rgba(255, 255, 255, 0.12);
+    --glow-btn: 0 10px 35px -5px rgba(255, 255, 255, 0.35), 0 0 20px rgba(255, 255, 255, 0.2);
+    --shadow-card: 0 20px 50px -15px rgba(0, 0, 0, 0.95), 0 0 30px -10px rgba(255, 255, 255, 0.05);
 
     /* Typography */
     --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -93,8 +93,8 @@ body {
 
 /* Selection */
 ::selection {
-    background: var(--primary);
-    color: #ffffff;
+    background: #ffffff;
+    color: #000000;
 }
 
 /* ==========================================================================
@@ -147,7 +147,7 @@ html.lenis, html.lenis body {
     pointer-events: none;
 }
 
-/* Dark Purple Gradient Vignette Overlay */
+/* Dark Black Gradient Vignette Overlay */
 .video-overlay {
     position: absolute;
     top: 0;
@@ -156,9 +156,9 @@ html.lenis, html.lenis body {
     height: 100%;
     background: radial-gradient(
         ellipse 90% 80% at 50% 30%,
-        rgba(20, 5, 45, 0.25) 0%,
-        rgba(8, 2, 20, 0.55) 60%,
-        rgba(3, 0, 8, 0.88) 100%
+        rgba(0, 0, 0, 0.3) 0%,
+        rgba(0, 0, 0, 0.7) 60%,
+        rgba(0, 0, 0, 0.94) 100%
     );
     pointer-events: none;
 }
@@ -171,9 +171,9 @@ html.lenis, html.lenis body {
     width: 100%;
     height: 100%;
     background-image: 
-        radial-gradient(circle at 15% 20%, rgba(121, 40, 202, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 85% 65%, rgba(157, 78, 221, 0.18) 0%, transparent 50%),
-        radial-gradient(circle at 50% 85%, rgba(192, 132, 252, 0.12) 0%, transparent 40%);
+        radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.03) 0%, transparent 45%),
+        radial-gradient(circle at 85% 65%, rgba(255, 255, 255, 0.02) 0%, transparent 50%),
+        radial-gradient(circle at 50% 85%, rgba(255, 255, 255, 0.02) 0%, transparent 40%);
     mix-blend-mode: screen;
     pointer-events: none;
 }
@@ -223,7 +223,7 @@ main, section, footer {
     left: 0;
     width: 100%;
     height: var(--nav-height);
-    background: rgba(6, 2, 14, 0.65);
+    background: rgba(0, 0, 0, 0.75);
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
     border-bottom: 1px solid var(--border-subtle);
@@ -232,9 +232,9 @@ main, section, footer {
 }
 
 .navbar.scrolled {
-    background: rgba(4, 1, 10, 0.92);
-    border-bottom-color: rgba(168, 85, 247, 0.28);
-    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8), 0 0 20px rgba(121, 40, 202, 0.15);
+    background: rgba(0, 0, 0, 0.94);
+    border-bottom-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.95), 0 0 20px rgba(255, 255, 255, 0.05);
     height: 72px;
 }
 
@@ -272,7 +272,7 @@ main, section, footer {
     object-fit: cover;
     border-radius: 12px;
     border: 1px solid var(--border-medium);
-    box-shadow: 0 0 18px rgba(157, 78, 221, 0.45);
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.2);
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
@@ -289,9 +289,9 @@ main, section, footer {
     align-items: center;
     justify-content: center;
     border-radius: 12px;
-    background: linear-gradient(135deg, rgba(157, 78, 221, 0.3), rgba(121, 40, 202, 0.15));
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
     border: 1px solid var(--border-medium);
-    box-shadow: 0 0 18px rgba(157, 78, 221, 0.35);
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.15);
     transition: all 0.3s var(--ease-smooth);
 }
 
@@ -304,11 +304,11 @@ main, section, footer {
 .logo-icon-box i {
     font-size: 1.2rem;
     color: var(--primary-bright);
-    filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.6));
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));
 }
 
 .logo-text {
-    background: linear-gradient(120deg, #ffffff 30%, var(--primary-bright) 100%);
+    background: linear-gradient(120deg, #ffffff 40%, #94a3b8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -377,7 +377,7 @@ main, section, footer {
 /* Language Selector Pills */
 .language-selector {
     display: flex;
-    background: rgba(14, 7, 28, 0.8);
+    background: rgba(12, 12, 12, 0.85);
     padding: 3px;
     border-radius: var(--radius-full);
     border: 1px solid var(--border-subtle);
@@ -405,7 +405,7 @@ main, section, footer {
 .lang-btn.active {
     background: linear-gradient(135deg, var(--secondary), var(--primary));
     color: #ffffff;
-    box-shadow: 0 0 12px rgba(157, 78, 221, 0.5);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
 }
 
 /* Mobile Toggle Hamburger */
@@ -416,7 +416,7 @@ main, section, footer {
     gap: 6px;
     width: 40px;
     height: 40px;
-    background: rgba(18, 10, 36, 0.6);
+    background: rgba(15, 15, 15, 0.7);
     border: 1px solid var(--border-medium);
     border-radius: var(--radius-sm);
     cursor: pointer;
@@ -448,7 +448,7 @@ main, section, footer {
 }
 
 /* ==========================================================================
-   BUTTONS SYSTEM - LUXURY BLACK & PURPLE COSMIC DESIGN
+   BUTTONS SYSTEM - SLEEK OBSIDIAN & PLATINUM DESIGN
    ========================================================================== */
 .btn {
     display: inline-flex;
@@ -472,10 +472,11 @@ main, section, footer {
 
 /* 1. Flagship Cosmic Primary Button */
 .btn-cosmic {
-    background: linear-gradient(135deg, #7928ca 0%, #9d4edd 50%, #c084fc 100%);
-    color: #ffffff;
+    background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 50%, #cbd5e1 100%);
+    color: #000000;
+    font-weight: 700;
     box-shadow: var(--glow-btn);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.6);
 }
 
 /* Cosmic Button Internal Shimmer Reflection */
@@ -499,49 +500,49 @@ main, section, footer {
 }
 
 .btn-cosmic:hover {
-    box-shadow: 0 15px 40px -5px rgba(157, 78, 221, 0.8), 0 0 30px rgba(192, 132, 252, 0.6);
-    border-color: rgba(255, 255, 255, 0.45);
-    color: #ffffff;
+    box-shadow: 0 15px 40px -5px rgba(255, 255, 255, 0.5), 0 0 30px rgba(255, 255, 255, 0.3);
+    border-color: #ffffff;
+    color: #000000;
 }
 
 .btn-cosmic:hover::before {
     left: 150%;
 }
 
-/* 2. Sleek Glass Purple Secondary Button */
-.btn-glass-purple {
-    background: rgba(20, 10, 42, 0.55);
+/* 2. Sleek Glass Secondary Button */
+.btn-glass-dark {
+    background: rgba(20, 20, 20, 0.65);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     color: var(--text-primary);
     border: 1px solid var(--border-medium);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), inset 0 0 15px rgba(157, 78, 221, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(255, 255, 255, 0.05);
 }
 
-.btn-glass-purple::after {
+.btn-glass-dark::after {
     content: '';
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: linear-gradient(135deg, rgba(157, 78, 221, 0.25), transparent);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent);
     opacity: 0;
     transition: opacity 0.35s ease;
     z-index: -1;
 }
 
-.btn-glass-purple:hover {
+.btn-glass-dark:hover {
     color: #ffffff;
     border-color: var(--primary-bright);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 25px rgba(157, 78, 221, 0.4);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 25px rgba(255, 255, 255, 0.2);
 }
 
-.btn-glass-purple:hover::after {
+.btn-glass-dark:hover::after {
     opacity: 1;
 }
 
 /* 3. Border-Beam Button (Animated Glowing Perimeter) */
 .btn-beam {
-    background: rgba(10, 4, 22, 0.75);
+    background: rgba(10, 10, 10, 0.85);
     color: #ffffff;
     border: 1px solid transparent;
     position: relative;
@@ -553,7 +554,7 @@ main, section, footer {
     position: absolute;
     inset: -2px;
     border-radius: inherit;
-    background: conic-gradient(from 0deg, transparent 0%, #7928ca 25%, #c084fc 50%, #d946ef 75%, transparent 100%);
+    background: conic-gradient(from 0deg, transparent 0%, rgba(255, 255, 255, 0.3) 25%, #ffffff 50%, rgba(255, 255, 255, 0.3) 75%, transparent 100%);
     animation: rotateConic 4s linear infinite;
     z-index: -2;
 }
@@ -563,34 +564,36 @@ main, section, footer {
     position: absolute;
     inset: 1px;
     border-radius: inherit;
-    background: rgba(12, 5, 26, 0.95);
+    background: rgba(12, 12, 12, 0.95);
     z-index: -1;
     transition: background 0.3s ease;
 }
 
 .btn-beam:hover {
-    box-shadow: 0 0 30px rgba(192, 132, 252, 0.4);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
 }
 
 .btn-beam:hover::after {
-    background: rgba(22, 10, 48, 0.95);
+    background: rgba(22, 22, 22, 0.95);
 }
 
 /* 4. Compact Nav Contact Button */
 .btn-nav-contact {
     padding: 0.6rem 1.4rem;
     font-size: 0.88rem;
-    background: linear-gradient(135deg, rgba(121, 40, 202, 0.85), rgba(157, 78, 221, 0.85));
+    background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
     border: 1px solid var(--border-medium);
-    box-shadow: 0 0 18px rgba(157, 78, 221, 0.35);
-    color: #ffffff;
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.2);
+    color: #000000;
+    font-weight: 700;
     white-space: nowrap;
     flex-shrink: 0;
 }
 
 .btn-nav-contact:hover {
     box-shadow: var(--glow-md);
-    border-color: var(--primary-bright);
+    border-color: #ffffff;
+    color: #000000;
 }
 
 /* Button Sizing Utilities */
@@ -648,7 +651,7 @@ html[lang="ar"] .btn:hover i {
     gap: 0.65rem;
     padding: 0.5rem 1.25rem;
     border-radius: var(--radius-full);
-    background: rgba(25, 12, 50, 0.6);
+    background: rgba(18, 18, 18, 0.7);
     border: 1px solid var(--border-medium);
     backdrop-filter: blur(12px);
     font-family: var(--font-heading);
@@ -656,7 +659,7 @@ html[lang="ar"] .btn:hover i {
     font-weight: 600;
     color: var(--primary-light);
     margin-bottom: 2rem;
-    box-shadow: 0 0 20px rgba(157, 78, 221, 0.2);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
     letter-spacing: 0.03em;
 }
 
@@ -664,8 +667,8 @@ html[lang="ar"] .btn:hover i {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: var(--neon-pink);
-    box-shadow: 0 0 10px var(--neon-pink);
+    background-color: #ffffff;
+    box-shadow: 0 0 10px #ffffff;
     animation: pulseDot 2s infinite ease-in-out;
 }
 
@@ -681,12 +684,12 @@ html[lang="ar"] .btn:hover i {
 }
 
 .gradient-text {
-    background: linear-gradient(135deg, #ffffff 15%, #c084fc 65%, #9d4edd 100%);
+    background: linear-gradient(135deg, #ffffff 30%, #e2e8f0 70%, #94a3b8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     display: inline-block;
-    filter: drop-shadow(0 0 25px rgba(168, 85, 247, 0.35));
+    filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.2));
 }
 
 .hero-desc {
@@ -717,7 +720,7 @@ html[lang="ar"] .btn:hover i {
     flex-wrap: wrap;
     padding: 1.2rem 2.2rem;
     border-radius: var(--radius-full);
-    background: rgba(14, 6, 28, 0.55);
+    background: rgba(12, 12, 12, 0.7);
     border: 1px solid var(--border-subtle);
     backdrop-filter: blur(14px);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
@@ -763,7 +766,7 @@ html[lang="ar"] .btn:hover i {
 .mouse-icon {
     width: 24px;
     height: 38px;
-    border: 2px solid rgba(168, 85, 247, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.3);
     border-radius: 14px;
     position: relative;
     display: flex;
@@ -808,12 +811,12 @@ section {
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--primary-bright);
-    background: rgba(157, 78, 221, 0.12);
+    background: rgba(255, 255, 255, 0.08);
     border: 1px solid var(--border-medium);
     padding: 0.4rem 1.1rem;
     border-radius: var(--radius-full);
     margin-bottom: 1.25rem;
-    box-shadow: 0 0 15px rgba(157, 78, 221, 0.2);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
 }
 
 .section-title {
@@ -864,7 +867,7 @@ section {
     border-radius: inherit;
     background: radial-gradient(
         600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(157, 78, 221, 0.18),
+        rgba(255, 255, 255, 0.08),
         transparent 40%
     );
     opacity: 0;
@@ -876,7 +879,7 @@ section {
 .service-card:hover {
     border-color: var(--border-bright);
     background: var(--bg-card-hover);
-    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 35px rgba(157, 78, 221, 0.35);
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.95), 0 0 35px rgba(255, 255, 255, 0.15);
 }
 
 .service-card:hover::before {
@@ -887,13 +890,13 @@ section {
     width: 64px;
     height: 64px;
     border-radius: 18px;
-    background: linear-gradient(135deg, rgba(121, 40, 202, 0.35), rgba(157, 78, 221, 0.15));
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
     border: 1px solid var(--border-medium);
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 1.8rem;
-    box-shadow: 0 8px 25px rgba(121, 40, 202, 0.25);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.08);
     position: relative;
     z-index: 2;
     transition: all 0.3s ease;
@@ -936,7 +939,7 @@ section {
     align-items: center;
     justify-content: space-between;
     padding-top: 1.25rem;
-    border-top: 1px solid rgba(168, 85, 247, 0.12);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
     position: relative;
     z-index: 2;
 }
@@ -987,14 +990,14 @@ section {
     right: 0;
     width: 100px;
     height: 100px;
-    background: radial-gradient(circle at top right, rgba(168, 85, 247, 0.2), transparent 70%);
+    background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.08), transparent 70%);
     pointer-events: none;
 }
 
 .reason-card:hover {
     border-color: var(--border-bright);
     background: var(--bg-card-hover);
-    box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.9), 0 0 30px rgba(121, 40, 202, 0.25);
+    box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.95), 0 0 30px rgba(255, 255, 255, 0.1);
 }
 
 .reason-header {
@@ -1008,12 +1011,12 @@ section {
     width: 54px;
     height: 54px;
     border-radius: 14px;
-    background: rgba(121, 40, 202, 0.2);
+    background: rgba(255, 255, 255, 0.08);
     border: 1px solid var(--border-medium);
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 15px rgba(121, 40, 202, 0.2);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05);
 }
 
 .reason-icon i {
@@ -1025,9 +1028,9 @@ section {
     font-family: var(--font-heading);
     font-size: 0.75rem;
     font-weight: 700;
-    color: var(--neon-pink);
-    background: rgba(217, 70, 239, 0.1);
-    border: 1px solid rgba(217, 70, 239, 0.25);
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     padding: 0.25rem 0.65rem;
     border-radius: var(--radius-full);
 }
@@ -1052,8 +1055,8 @@ section {
 .about-box {
     background: linear-gradient(
         145deg,
-        rgba(18, 9, 36, 0.75) 0%,
-        rgba(8, 3, 18, 0.85) 100%
+        rgba(14, 14, 14, 0.8) 0%,
+        rgba(6, 6, 6, 0.9) 100%
     );
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
@@ -1071,7 +1074,7 @@ section {
     width: 450px;
     height: 450px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(157, 78, 221, 0.2) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.06) 0%, transparent 70%);
     top: -150px;
     right: -100px;
     pointer-events: none;
@@ -1109,7 +1112,7 @@ section {
 }
 
 .stat {
-    background: rgba(12, 5, 26, 0.65);
+    background: rgba(12, 12, 12, 0.7);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     padding: 1.8rem 1.4rem;
@@ -1120,7 +1123,7 @@ section {
 .stat:hover {
     border-color: var(--primary-bright);
     box-shadow: var(--glow-sm);
-    background: rgba(22, 10, 48, 0.7);
+    background: rgba(22, 22, 22, 0.8);
 }
 
 .stat h4 {
@@ -1133,7 +1136,7 @@ section {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    filter: drop-shadow(0 0 12px rgba(192, 132, 252, 0.4));
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.3));
 }
 
 .stat p {
@@ -1159,20 +1162,20 @@ section {
     gap: 1.25rem;
     padding: 1.4rem 1.8rem;
     border-radius: var(--radius-md);
-    background: rgba(12, 5, 26, 0.75);
+    background: rgba(12, 12, 12, 0.75);
     border: 1px solid var(--border-subtle);
     transition: all 0.3s ease;
 }
 
 .about-card-mini:hover {
     border-color: var(--primary-bright);
-    background: rgba(22, 10, 48, 0.85);
+    background: rgba(22, 22, 22, 0.85);
 }
 
 .about-card-mini i {
     font-size: 1.8rem;
     color: var(--primary-bright);
-    filter: drop-shadow(0 0 10px rgba(192, 132, 252, 0.5));
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.4));
 }
 
 .about-card-mini h5 {
@@ -1196,8 +1199,8 @@ section {
     margin: 0 auto;
     background: linear-gradient(
         135deg,
-        rgba(18, 9, 38, 0.8) 0%,
-        rgba(8, 3, 18, 0.9) 100%
+        rgba(14, 14, 14, 0.85) 0%,
+        rgba(6, 6, 6, 0.95) 100%
     );
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
@@ -1218,7 +1221,7 @@ section {
     transform: translateX(-50%);
     width: 400px;
     height: 300px;
-    background: radial-gradient(circle, rgba(157, 78, 221, 0.35) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
     pointer-events: none;
 }
 
@@ -1250,7 +1253,7 @@ section {
     display: flex;
     align-items: center;
     gap: 1.25rem;
-    background: rgba(12, 5, 26, 0.8);
+    background: rgba(12, 12, 12, 0.8);
     border: 1px solid var(--border-medium);
     border-radius: var(--radius-lg);
     padding: 1.4rem 2.2rem;
@@ -1263,7 +1266,7 @@ section {
 .contact-card:hover {
     border-color: var(--primary-bright);
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7), var(--glow-md);
-    background: rgba(22, 10, 48, 0.85);
+    background: rgba(22, 22, 22, 0.85);
     color: #ffffff;
 }
 
@@ -1322,7 +1325,7 @@ html[lang="ar"] .contact-card-info {
    FOOTER
    ========================================================================== */
 .footer {
-    background: rgba(4, 1, 10, 0.92);
+    background: rgba(0, 0, 0, 0.94);
     border-top: 1px solid var(--border-subtle);
     padding: 3.5rem 2rem 2.5rem;
     position: relative;
@@ -1360,7 +1363,7 @@ html[lang="ar"] .contact-card-info {
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: rgba(18, 9, 38, 0.8);
+    background: rgba(15, 15, 15, 0.8);
     border: 1px solid var(--border-subtle);
     display: flex;
     align-items: center;
@@ -1373,9 +1376,10 @@ html[lang="ar"] .contact-card-info {
 
 .social-btn:hover {
     color: #ffffff;
-    background: linear-gradient(135deg, var(--secondary), var(--primary));
-    border-color: var(--primary-bright);
-    box-shadow: 0 0 15px rgba(157, 78, 221, 0.6);
+    background: linear-gradient(135deg, #ffffff, #cbd5e1);
+    color: #000000;
+    border-color: #ffffff;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
 }
 
 /* Back to Top floating button */
@@ -1386,8 +1390,8 @@ html[lang="ar"] .contact-card-info {
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--secondary), var(--primary));
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: linear-gradient(135deg, #ffffff, #cbd5e1);
+    border: 1px solid rgba(255, 255, 255, 0.5);
     color: #ffffff;
     display: flex;
     align-items: center;
@@ -1426,11 +1430,11 @@ html[lang="ar"] .contact-card-info {
 @keyframes cosmicPulse {
     0%, 100% {
         transform: scale(1);
-        filter: drop-shadow(0 0 4px var(--neon-pink));
+        filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.6));
     }
     50% {
         transform: scale(1.2);
-        filter: drop-shadow(0 0 14px var(--neon-pink));
+        filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.9));
     }
 }
 
@@ -1520,7 +1524,7 @@ html[lang="ar"] .back-to-top {
         top: var(--nav-height);
         left: 0;
         width: 100%;
-        background: rgba(8, 3, 18, 0.98);
+        background: rgba(5, 5, 5, 0.98);
         backdrop-filter: blur(25px);
         -webkit-backdrop-filter: blur(25px);
         flex-direction: column;

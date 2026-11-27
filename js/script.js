@@ -391,7 +391,7 @@
     // 5. Magnetic Buttons Physics Interaction
     // ------------------------------------------------------------------------
     function initMagneticButtons() {
-        const magneticBtns = document.querySelectorAll('.btn-cosmic, .btn-glass-purple, .btn-beam, .btn-nav-contact');
+        const magneticBtns = document.querySelectorAll('.btn-cosmic, .btn-glass-dark, .btn-beam, .btn-nav-contact');
 
         magneticBtns.forEach((btn) => {
             btn.addEventListener('mousemove', function (e) {
@@ -552,7 +552,7 @@
                     baseAlpha: Math.random() * 0.5 + 0.2,
                     vx: (Math.random() - 0.5) * 0.3,
                     vy: (Math.random() - 0.5) * 0.3,
-                    color: Math.random() > 0.4 ? '192, 132, 252' : '224, 170, 255',
+                    color: Math.random() > 0.4 ? '255, 255, 255' : '210, 220, 235',
                 });
             }
         }

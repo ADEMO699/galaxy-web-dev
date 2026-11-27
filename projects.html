@@ -9,6 +9,14 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+<!-- Full Viewport Video Background -->
+<div class="video-bg-container">
+  <video class="video-bg" autoplay muted loop playsinline preload="metadata">
+    <source src="assets/video/galaxy-bg.mp4" type="video/mp4">
+  </video>
+  <div class="video-overlay"></div>
+</div>
+
 <!-- Animated Background Elements -->
 <div class="background-animation">
   <div class="bg-blur blur-1"></div>
@@ -44,7 +52,7 @@
   <div class="container">
     <h1>Featured Projects</h1>
     <div class="projects-gallery" id="projects-gallery">
-      <div style="grid-column: 1/-1; text-align: center; padding: 50px; color: #a855f7;">
+      <div style="grid-column: 1/-1; text-align: center; padding: 50px; color: #ffffff;">
         <i class="fas fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 15px;"></i>
         <p>Loading projects...</p>
       </div>
@@ -53,7 +61,7 @@
 </section>
 
 <footer>
-  <p>&copy; 2026 GalaxyDev. All rights reserved. | <a href="admin.html" style="color: #a855f7; text-decoration: none;"><i class="fas fa-cog"></i> Admin</a></p>
+  <p>&copy; 2026 GalaxyDev. All rights reserved. | <a href="admin.html" style="color: #ffffff; text-decoration: none;"><i class="fas fa-cog"></i> Admin</a></p>
 </footer>
 
 <script src="page-transition.js"></script>
@@ -77,10 +85,10 @@ function createParticles() {
     particle.style.animationDelay = randomDelay + 's';
     
     const colors = [
-      'rgba(168, 85, 247, 0.6)',
-      'rgba(236, 72, 153, 0.5)',
-      'rgba(59, 130, 246, 0.5)',
-      'rgba(168, 85, 247, 0.4)'
+      'rgba(255, 255, 255, 0.7)',
+      'rgba(200, 200, 200, 0.5)',
+      'rgba(220, 220, 230, 0.4)',
+      'rgba(255, 255, 255, 0.3)'
     ];
     particle.style.background = colors[Math.floor(Math.random() * colors.length)];
     
@@ -115,7 +123,7 @@ async function loadProjects() {
     gallery.innerHTML = '';
     
     if (!projects || projects.length === 0) {
-      gallery.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 50px; color: #a855f7;">
+      gallery.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 50px; color: #ffffff;">
         <p>No projects found. Add some from the admin panel!</p>
       </div>`;
       return;
@@ -164,7 +172,7 @@ async function loadProjects() {
           img.style.display = 'none';
           const errOverlay = document.createElement('div');
           errOverlay.style.cssText = 'height: 100%; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 0.9rem; flex-direction: column; gap: 8px;';
-          errOverlay.innerHTML = `<i class="fas fa-image" style="font-size: 2rem; color: #a855f7;"></i><span>${project.title}</span>`;
+          errOverlay.innerHTML = `<i class="fas fa-image" style="font-size: 2rem; color: #ffffff;"></i><span>${project.title}</span>`;
           item.appendChild(errOverlay);
         };
         item.appendChild(img);
@@ -174,7 +182,7 @@ async function loadProjects() {
     });
   } catch (err) {
     console.error(err);
-    gallery.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 50px; color: #ec4899;">
+    gallery.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 50px; color: #cbd5e1;">
       <i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 15px;"></i>
       <p>Failed to load projects. Please try again later.</p>
     </div>`;
@@ -199,10 +207,10 @@ setInterval(() => {
     particle.style.animationDuration = randomDuration + 's';
     
     const colors = [
-      'rgba(168, 85, 247, 0.6)',
-      'rgba(236, 72, 153, 0.5)',
-      'rgba(59, 130, 246, 0.5)',
-      'rgba(168, 85, 247, 0.4)'
+      'rgba(255, 255, 255, 0.7)',
+      'rgba(200, 200, 200, 0.5)',
+      'rgba(220, 220, 230, 0.4)',
+      'rgba(255, 255, 255, 0.3)'
     ];
     particle.style.background = colors[Math.floor(Math.random() * colors.length)];
     

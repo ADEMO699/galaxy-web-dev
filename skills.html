@@ -9,6 +9,14 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+<!-- Full Viewport Video Background -->
+<div class="video-bg-container">
+  <video class="video-bg" autoplay muted loop playsinline preload="metadata">
+    <source src="assets/video/galaxy-bg.mp4" type="video/mp4">
+  </video>
+  <div class="video-overlay"></div>
+</div>
+
 <!-- Animated Background Elements -->
 <div class="background-animation">
   <div class="bg-blur blur-1"></div>
@@ -79,7 +87,7 @@
 </section>
 
 <footer>
-  <p>&copy; 2026 GalaxyDev. All rights reserved. | <a href="admin.html" style="color: #a855f7; text-decoration: none;"><i class="fas fa-cog"></i> Admin</a></p>
+  <p>&copy; 2026 GalaxyDev. All rights reserved. | <a href="admin.html" style="color: #ffffff; text-decoration: none;"><i class="fas fa-cog"></i> Admin</a></p>
 </footer>
 
 <script src="page-transition.js"></script>
@@ -103,10 +111,10 @@ function createParticles() {
     particle.style.animationDelay = randomDelay + 's';
     
     const colors = [
-      'rgba(168, 85, 247, 0.6)',
-      'rgba(236, 72, 153, 0.5)',
-      'rgba(59, 130, 246, 0.5)',
-      'rgba(168, 85, 247, 0.4)'
+      'rgba(255, 255, 255, 0.7)',
+      'rgba(200, 200, 200, 0.5)',
+      'rgba(220, 220, 230, 0.4)',
+      'rgba(255, 255, 255, 0.3)'
     ];
     particle.style.background = colors[Math.floor(Math.random() * colors.length)];
     
@@ -132,10 +140,10 @@ setInterval(() => {
     particle.style.animationDuration = randomDuration + 's';
     
     const colors = [
-      'rgba(168, 85, 247, 0.6)',
-      'rgba(236, 72, 153, 0.5)',
-      'rgba(59, 130, 246, 0.5)',
-      'rgba(168, 85, 247, 0.4)'
+      'rgba(255, 255, 255, 0.7)',
+      'rgba(200, 200, 200, 0.5)',
+      'rgba(220, 220, 230, 0.4)',
+      'rgba(255, 255, 255, 0.3)'
     ];
     particle.style.background = colors[Math.floor(Math.random() * colors.length)];
     

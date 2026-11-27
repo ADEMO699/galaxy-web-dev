@@ -22,7 +22,7 @@ particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 
 
 const particlesMaterial = new THREE.PointsMaterial({
   size: 0.03,
-  color: 0xa855f7,
+  color: 0xffffff,
   transparent: true,
   opacity: 0.85,
   depthWrite: false,
@@ -34,8 +34,8 @@ scene.add(particles);
 
 const centerGeometry = new THREE.SphereGeometry(0.6, 32, 32);
 const centerMaterial = new THREE.MeshStandardMaterial({
-  color: 0xbf73ff,
-  emissive: 0x8f17ff,
+  color: 0x222222,
+  emissive: 0x111111,
   emissiveIntensity: 0.9,
   roughness: 0.2,
   metalness: 0.4,
@@ -46,7 +46,7 @@ scene.add(center);
 const ambientLight = new THREE.AmbientLight(0xffffff, 0.35);
 scene.add(ambientLight);
 
-const pointLight = new THREE.PointLight(0xc765ff, 2, 80);
+const pointLight = new THREE.PointLight(0xffffff, 2, 80);
 pointLight.position.set(0, 0, 4);
 scene.add(pointLight);
 
