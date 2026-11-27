@@ -129,7 +129,7 @@ galaxy-web-dev/
 ## Contact Information
 
 - **WhatsApp**: +213 673 20 25 03
-- **Instagram**: @galaxyweb.dev
+- **Instagram**: @galaxysoftdz
 
 ## License
 
