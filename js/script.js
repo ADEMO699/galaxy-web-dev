@@ -1,22 +1,32 @@
 /**
  * ============================================================================
  * Galaxy Web Dev - Cosmic Engine
- * Lenis Smooth Scroll + GSAP ScrollTrigger + Interactive Magnetism & Spotlight
+ * Desktop: Lenis Smooth Scroll + GSAP ScrollTrigger + Interactive Magnetism
+ * Mobile: Native 120Hz Inertia Scroll + Bottom App Tab Bar + Light Particles
  * ============================================================================
  */
 
 (function () {
     'use strict';
 
+    const isCoarsePointer = Boolean(
+        window.matchMedia && window.matchMedia('(pointer: coarse)').matches
+    );
+    const prefersReducedMotion = Boolean(
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+
     // ------------------------------------------------------------------------
-    // 1. Lenis Smooth Scroll Initialization & GSAP Synchronization
+    // 1. Smooth Scroll Initialization (Desktop Lenis, Mobile Native Momentum)
     // ------------------------------------------------------------------------
     let lenis = null;
 
     function initSmoothScroll() {
-        if (typeof Lenis !== 'undefined') {
+        const useLenis = !isCoarsePointer && !prefersReducedMotion && typeof Lenis !== 'undefined';
+
+        if (useLenis) {
             lenis = new Lenis({
-                duration: 1.2,
+                duration: 1.15,
                 easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
                 orientation: 'vertical',
                 gestureOrientation: 'vertical',
@@ -26,10 +36,8 @@
                 infinite: false,
             });
 
-            // Synchronize Lenis with GSAP ScrollTrigger
             if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
                 gsap.registerPlugin(ScrollTrigger);
-
                 lenis.on('scroll', ScrollTrigger.update);
 
                 gsap.ticker.add((time) => {
@@ -46,6 +54,8 @@
             }
 
             window.galaxyLenis = lenis;
+        } else if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+            gsap.registerPlugin(ScrollTrigger);
         }
 
         // Intercept hash navigation for smooth scrolling
@@ -57,27 +67,20 @@
                     if (targetEl) {
                         e.preventDefault();
 
-                        // Immediate visual active link update
                         document.querySelectorAll('.nav-link').forEach((nl) => nl.classList.remove('active'));
                         this.classList.add('active');
 
                         if (lenis) {
                             lenis.scrollTo(targetEl, {
                                 offset: -70,
-                                duration: 1.2,
+                                duration: 1.1,
                                 easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
                             });
                         } else {
-                            targetEl.scrollIntoView({ behavior: 'smooth' });
+                            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
                         }
 
-                        // Close mobile menu if open
-                        const navMenu = document.querySelector('.nav-menu');
-                        const toggle = document.querySelector('.mobile-toggle');
-                        if (navMenu && navMenu.classList.contains('open')) {
-                            navMenu.classList.remove('open');
-                            if (toggle) toggle.classList.remove('active');
-                        }
+                        closeMobileDrawer();
                     }
                 }
             });
@@ -85,40 +88,97 @@
     }
 
     // ------------------------------------------------------------------------
-    // 2. Video Background Optimization & Auto-play Safeguard
+    // 2. Video Background Optimization & Battery/Data Safeguard
     // ------------------------------------------------------------------------
     function initBackgroundVideo() {
         const video = document.querySelector('.video-bg');
         if (!video) return;
 
+        const saveData = navigator.connection && navigator.connection.saveData;
+        if (prefersReducedMotion || saveData) {
+            video.pause();
+            video.style.display = 'none';
+            return;
+        }
+
         video.muted = true;
         video.playbackRate = 0.95;
 
-        const playPromise = video.play();
-        if (playPromise !== undefined) {
-            playPromise.catch(() => {
-                const enableVideo = () => {
-                    video.play();
-                    document.removeEventListener('click', enableVideo);
-                    document.removeEventListener('touchstart', enableVideo);
-                };
-                document.addEventListener('click', enableVideo, { once: true });
-                document.addEventListener('touchstart', enableVideo, { once: true });
+        const tryPlay = () => {
+            const playPromise = video.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    const enableVideo = () => {
+                        video.play().catch(() => {});
+                    };
+                    document.addEventListener('click', enableVideo, { once: true });
+                    document.addEventListener('touchstart', enableVideo, { once: true, passive: true });
+                });
+            }
+        };
+
+        tryPlay();
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                video.pause();
+            } else {
+                video.play().catch(() => {});
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------------
+    // 3. Navbar Scroll State & Back to Top (Passive Listener + GSAP)
+    // ------------------------------------------------------------------------
+    function initScrollChrome() {
+        const navbar = document.querySelector('.navbar');
+        const backToTop = document.querySelector('.back-to-top');
+
+        let ticking = false;
+        const onScroll = () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+                const y = window.scrollY || window.pageYOffset || 0;
+                if (navbar) {
+                    navbar.classList.toggle('scrolled', y > 40);
+                }
+                if (backToTop) {
+                    backToTop.classList.toggle('visible', y > 320);
+                }
+                ticking = false;
+            });
+        };
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        if (backToTop) {
+            backToTop.addEventListener('click', () => {
+                if (lenis) {
+                    lenis.scrollTo(0, { duration: 1.1 });
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
             });
         }
     }
 
     // ------------------------------------------------------------------------
-    // 3. GSAP Animations & ScrollTriggers with Safe Fallbacks
+    // 4. GSAP Animations & ScrollTriggers (Snappy on Mobile)
     // ------------------------------------------------------------------------
     function initGsapAnimations() {
-        if (typeof gsap === 'undefined') return;
+        if (prefersReducedMotion || typeof gsap === 'undefined') return;
+
+        const isCompact = window.innerWidth <= 768 || isCoarsePointer;
+        const dur = isCompact ? 0.5 : 0.85;
+        const yOffset = isCompact ? 16 : 35;
 
         // --- Hero Entrance Timeline ---
         const heroTl = gsap.timeline({
             defaults: { ease: 'power3.out' },
             onComplete: () => {
-                // Ensure all hero elements are clean and interactive
                 gsap.set('.hero-badge, .hero-title, .hero-desc, .hero-cta .btn, .hero-trust-bar', {
                     clearProps: 'opacity,transform,scale',
                 });
@@ -128,59 +188,49 @@
         if (document.querySelector('.hero-badge')) {
             heroTl.fromTo(
                 '.hero-badge',
-                { y: -25, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.8, delay: 0.1 }
+                { y: -15, opacity: 0 },
+                { y: 0, opacity: 1, duration: dur * 0.85, delay: 0.05 }
             );
         }
 
         if (document.querySelector('.hero-title')) {
             heroTl.fromTo(
                 '.hero-title',
-                { y: 35, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.9 },
-                '-=0.5'
+                { y: yOffset, opacity: 0 },
+                { y: 0, opacity: 1, duration: dur },
+                '-=0.35'
             );
         }
 
         if (document.querySelector('.hero-desc')) {
             heroTl.fromTo(
                 '.hero-desc',
-                { y: 25, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.8 },
-                '-=0.6'
+                { y: yOffset * 0.7, opacity: 0 },
+                { y: 0, opacity: 1, duration: dur * 0.9 },
+                '-=0.4'
             );
         }
 
         if (document.querySelector('.hero-cta')) {
             heroTl.fromTo(
                 '.hero-cta .btn',
-                { scale: 0.9, y: 15, opacity: 0 },
-                { scale: 1, y: 0, opacity: 1, duration: 0.7, stagger: 0.12, ease: 'back.out(1.4)' },
-                '-=0.5'
+                { scale: 0.95, y: 12, opacity: 0 },
+                { scale: 1, y: 0, opacity: 1, duration: dur * 0.8, stagger: 0.08, ease: 'power2.out' },
+                '-=0.35'
             );
         }
 
         if (document.querySelector('.hero-trust-bar')) {
             heroTl.fromTo(
                 '.hero-trust-bar',
-                { y: 25, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.8 },
-                '-=0.4'
+                { y: 16, opacity: 0 },
+                { y: 0, opacity: 1, duration: dur * 0.85 },
+                '-=0.3'
             );
         }
 
         // --- ScrollTrigger Section Reveals ---
         if (typeof ScrollTrigger !== 'undefined') {
-            // Navbar state on scroll
-            ScrollTrigger.create({
-                start: 'top -50',
-                end: 99999,
-                toggleClass: {
-                    className: 'scrolled',
-                    targets: '.navbar',
-                },
-            });
-
             // Active Navigation Scroll Spy
             const sections = document.querySelectorAll('section[id]');
             sections.forEach((sec) => {
@@ -204,45 +254,21 @@
                 });
             }
 
-            // Back to top button visibility
-            const backToTop = document.querySelector('.back-to-top');
-            if (backToTop) {
-                ScrollTrigger.create({
-                    start: 'top -350',
-                    end: 99999,
-                    onUpdate: (self) => {
-                        if (self.progress > 0) {
-                            backToTop.classList.add('visible');
-                        } else {
-                            backToTop.classList.remove('visible');
-                        }
-                    },
-                });
-
-                backToTop.addEventListener('click', () => {
-                    if (lenis) {
-                        lenis.scrollTo(0, { duration: 1.2 });
-                    } else {
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }
-                });
-            }
-
             // Section Headers Reveal
             gsap.utils.toArray('.section-header').forEach((header) => {
                 gsap.fromTo(
                     header.children,
-                    { y: 30, opacity: 0 },
+                    { y: yOffset * 0.8, opacity: 0 },
                     {
                         y: 0,
                         opacity: 1,
-                        duration: 0.8,
-                        stagger: 0.12,
+                        duration: dur,
+                        stagger: isCompact ? 0.06 : 0.12,
                         ease: 'power2.out',
                         clearProps: 'opacity,transform',
                         scrollTrigger: {
                             trigger: header,
-                            start: 'top 88%',
+                            start: 'top 92%',
                             once: true,
                         },
                     }
@@ -254,17 +280,17 @@
             if (serviceCards.length) {
                 gsap.fromTo(
                     serviceCards,
-                    { y: 40, opacity: 0 },
+                    { y: yOffset, opacity: 0 },
                     {
                         y: 0,
                         opacity: 1,
-                        duration: 0.75,
-                        stagger: 0.1,
+                        duration: dur * 0.9,
+                        stagger: isCompact ? 0.05 : 0.1,
                         ease: 'power2.out',
                         clearProps: 'opacity,transform',
                         scrollTrigger: {
                             trigger: '.services-grid',
-                            start: 'top 88%',
+                            start: 'top 92%',
                             once: true,
                         },
                     }
@@ -276,17 +302,17 @@
             if (reasonCards.length) {
                 gsap.fromTo(
                     reasonCards,
-                    { y: 40, opacity: 0 },
+                    { y: yOffset, opacity: 0 },
                     {
                         y: 0,
                         opacity: 1,
-                        duration: 0.75,
-                        stagger: 0.08,
+                        duration: dur * 0.9,
+                        stagger: isCompact ? 0.05 : 0.08,
                         ease: 'power2.out',
                         clearProps: 'opacity,transform',
                         scrollTrigger: {
                             trigger: '.reasons-grid',
-                            start: 'top 88%',
+                            start: 'top 92%',
                             once: true,
                         },
                     }
@@ -297,16 +323,16 @@
             if (document.querySelector('.about-box')) {
                 gsap.fromTo(
                     '.about-box',
-                    { y: 40, opacity: 0 },
+                    { y: yOffset, opacity: 0 },
                     {
                         y: 0,
                         opacity: 1,
-                        duration: 0.85,
+                        duration: dur,
                         ease: 'power2.out',
                         clearProps: 'opacity,transform',
                         scrollTrigger: {
                             trigger: '.about-box',
-                            start: 'top 85%',
+                            start: 'top 90%',
                             once: true,
                         },
                     }
@@ -318,7 +344,7 @@
             if (stats.length) {
                 ScrollTrigger.create({
                     trigger: '.stats',
-                    start: 'top 88%',
+                    start: 'top 92%',
                     once: true,
                     onEnter: () => {
                         stats.forEach((statEl) => {
@@ -330,7 +356,7 @@
                                 const counterObj = { val: 0 };
                                 gsap.to(counterObj, {
                                     val: targetVal,
-                                    duration: 1.8,
+                                    duration: isCompact ? 1.1 : 1.8,
                                     ease: 'power2.out',
                                     onUpdate: () => {
                                         statEl.textContent = Math.floor(counterObj.val) + suffix;
@@ -346,23 +372,22 @@
             if (document.querySelector('.contact-container')) {
                 gsap.fromTo(
                     '.contact-container',
-                    { y: 35, opacity: 0 },
+                    { y: yOffset, opacity: 0 },
                     {
                         y: 0,
                         opacity: 1,
-                        duration: 0.85,
+                        duration: dur,
                         ease: 'power2.out',
                         clearProps: 'opacity,transform',
                         scrollTrigger: {
                             trigger: '.contact-container',
-                            start: 'top 85%',
+                            start: 'top 90%',
                             once: true,
                         },
                     }
                 );
             }
 
-            // Refresh ScrollTrigger once everything has settled
             window.addEventListener('load', () => {
                 ScrollTrigger.refresh();
             });
@@ -370,63 +395,194 @@
     }
 
     // ------------------------------------------------------------------------
-    // 4. Interactive Mouse Spotlight on Cards
+    // 5. Desktop-Only Interactive Mouse Spotlight & Magnetic Buttons
     // ------------------------------------------------------------------------
     function initCardSpotlight() {
-        const cards = document.querySelectorAll('.service-card, .reason-card, .contact-card, .about-card-mini');
+        if (isCoarsePointer || prefersReducedMotion) return;
 
+        const cards = document.querySelectorAll('.service-card, .reason-card, .contact-card, .about-card-mini');
         cards.forEach((card) => {
             card.addEventListener('mousemove', (e) => {
                 const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-
-                card.style.setProperty('--mouse-x', `${x}px`);
-                card.style.setProperty('--mouse-y', `${y}px`);
+                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
             });
         });
     }
 
-    // ------------------------------------------------------------------------
-    // 5. Magnetic Buttons Physics Interaction
-    // ------------------------------------------------------------------------
     function initMagneticButtons() {
-        const magneticBtns = document.querySelectorAll('.btn-cosmic, .btn-glass-dark, .btn-beam, .btn-nav-contact');
+        if (isCoarsePointer || prefersReducedMotion) return;
 
+        const magneticBtns = document.querySelectorAll('.btn-cosmic, .btn-glass-dark, .btn-beam, .btn-nav-contact');
         magneticBtns.forEach((btn) => {
             btn.addEventListener('mousemove', function (e) {
                 const rect = this.getBoundingClientRect();
-                const x = e.clientX - rect.left - rect.width / 2;
-                const y = e.clientY - rect.top - rect.height / 2;
-
-                const pullX = x * 0.16;
-                const pullY = y * 0.16;
+                const pullX = (e.clientX - rect.left - rect.width / 2) * 0.16;
+                const pullY = (e.clientY - rect.top - rect.height / 2) * 0.16;
 
                 if (typeof gsap !== 'undefined') {
-                    gsap.to(this, {
-                        x: pullX,
-                        y: pullY,
-                        duration: 0.25,
-                        ease: 'power2.out',
-                    });
+                    gsap.to(this, { x: pullX, y: pullY, duration: 0.25, ease: 'power2.out' });
                 }
             });
 
             btn.addEventListener('mouseleave', function () {
                 if (typeof gsap !== 'undefined') {
-                    gsap.to(this, {
-                        x: 0,
-                        y: 0,
-                        duration: 0.5,
-                        ease: 'elastic.out(1.1, 0.4)',
-                    });
+                    gsap.to(this, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1.1, 0.4)' });
                 }
             });
         });
     }
 
     // ------------------------------------------------------------------------
-    // 6. Language Switcher (EN, FR, AR with RTL support)
+    // 6. Native-App Mobile Bottom Navigation Bar
+    // ------------------------------------------------------------------------
+    function initMobileBottomNav() {
+        if (document.querySelector('.mobile-bottom-nav')) return;
+
+        let currentPage = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+        if (currentPage === '' || currentPage === '/') currentPage = 'index.html';
+        if (currentPage === 'works.html' || currentPage === 'projects.html') currentPage = 'my-works.html';
+
+        const navItems = [
+            {
+                href: 'index.html',
+                icon: 'fas fa-home',
+                en: 'Home',
+                fr: 'Accueil',
+                ar: 'الرئيسية',
+                active: currentPage === 'index.html',
+            },
+            {
+                href: 'services.html',
+                icon: 'fas fa-layer-group',
+                en: 'Services',
+                fr: 'Services',
+                ar: 'الخدمات',
+                active: currentPage === 'services.html',
+            },
+            {
+                href: 'my-works.html',
+                icon: 'fas fa-briefcase',
+                en: 'Works',
+                fr: 'Projets',
+                ar: 'أعمالي',
+                active: currentPage === 'my-works.html',
+            },
+            {
+                href: 'about.html',
+                icon: 'fas fa-compass',
+                en: 'About',
+                fr: 'À Propos',
+                ar: 'من نحن',
+                active: currentPage === 'about.html',
+            },
+            {
+                href: 'contact.html',
+                icon: 'fas fa-paper-plane',
+                en: 'Contact',
+                fr: 'Contact',
+                ar: 'اتصل',
+                active: currentPage === 'contact.html',
+            },
+        ];
+
+        const bottomNav = document.createElement('nav');
+        bottomNav.className = 'mobile-bottom-nav';
+        bottomNav.setAttribute('aria-label', 'Mobile navigation');
+
+        bottomNav.innerHTML = navItems
+            .map(
+                (item) => `
+            <a href="${item.href}" class="mobile-bottom-item${item.active ? ' active' : ''}"${item.active ? ' aria-current="page"' : ''}>
+                <i class="${item.icon}"></i>
+                <span data-en="${item.en}" data-fr="${item.fr}" data-ar="${item.ar}">${item.en}</span>
+            </a>`
+            )
+            .join('');
+
+        // Smooth scroll to top when tapping active Home tab on index.html
+        const homeLink = bottomNav.querySelector('a[href="index.html"]');
+        if (homeLink && currentPage === 'index.html') {
+            homeLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        document.body.appendChild(bottomNav);
+    }
+
+    // ------------------------------------------------------------------------
+    // 7. Mobile Navigation Drawer + Backdrop + CTA
+    // ------------------------------------------------------------------------
+    let closeMobileDrawer = () => {};
+
+    function initMobileNav() {
+        const toggle = document.querySelector('.mobile-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+
+        if (!toggle || !navMenu) return;
+
+        // Append CTA inside drawer for narrow phone screens where header button hides
+        if (!navMenu.querySelector('.mobile-drawer-cta')) {
+            const ctaLi = document.createElement('li');
+            ctaLi.className = 'mobile-drawer-cta';
+            ctaLi.innerHTML = `
+                <a href="contact.html" class="btn btn-cosmic">
+                    <span data-en="Let's Talk" data-fr="Parlons-en" data-ar="تحدث معنا">Let's Talk</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>`;
+            navMenu.appendChild(ctaLi);
+        }
+
+        // Create backdrop overlay
+        let backdrop = document.querySelector('.mobile-menu-backdrop');
+        if (!backdrop) {
+            backdrop = document.createElement('div');
+            backdrop.className = 'mobile-menu-backdrop';
+            document.body.appendChild(backdrop);
+        }
+
+        const setOpen = (isOpen) => {
+            toggle.classList.toggle('active', isOpen);
+            toggle.setAttribute('aria-expanded', String(isOpen));
+            navMenu.classList.toggle('open', isOpen);
+            backdrop.classList.toggle('active', isOpen);
+            document.body.classList.toggle('menu-open', isOpen);
+        };
+
+        closeMobileDrawer = () => setOpen(false);
+
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.addEventListener('click', () => {
+            setOpen(!navMenu.classList.contains('open'));
+        });
+
+        backdrop.addEventListener('click', closeMobileDrawer);
+
+        navMenu.querySelectorAll('.nav-link, .mobile-drawer-cta a').forEach((link) => {
+            link.addEventListener('click', closeMobileDrawer);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+                closeMobileDrawer();
+            }
+        });
+
+        window.addEventListener(
+            'resize',
+            () => {
+                if (window.innerWidth > 960 && navMenu.classList.contains('open')) {
+                    closeMobileDrawer();
+                }
+            },
+            { passive: true }
+        );
+    }
+
+    // ------------------------------------------------------------------------
+    // 8. Language Switcher (EN, FR, AR with RTL support)
     // ------------------------------------------------------------------------
     class LanguageSwitcher {
         constructor() {
@@ -454,7 +610,6 @@
             this.currentLang = lang;
             localStorage.setItem('galaxy_lang', lang);
 
-            // Update all elements with data-[lang] attributes
             document.querySelectorAll('[data-en]').forEach((el) => {
                 const text = el.dataset[lang];
                 if (text) {
@@ -466,12 +621,10 @@
                 }
             });
 
-            // Update active state on language buttons
             document.querySelectorAll('.lang-btn').forEach((btn) => {
                 btn.classList.toggle('active', btn.dataset.lang === lang);
             });
 
-            // Set HTML direction and lang attribute
             document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
             document.documentElement.lang = lang;
 
@@ -482,55 +635,56 @@
     }
 
     // ------------------------------------------------------------------------
-    // 7. Mobile Navigation Drawer
-    // ------------------------------------------------------------------------
-    function initMobileNav() {
-        const toggle = document.querySelector('.mobile-toggle');
-        const navMenu = document.querySelector('.nav-menu');
-
-        if (!toggle || !navMenu) return;
-
-        toggle.addEventListener('click', () => {
-            toggle.classList.toggle('active');
-            navMenu.classList.toggle('open');
-        });
-
-        navMenu.querySelectorAll('.nav-link').forEach((link) => {
-            link.addEventListener('click', () => {
-                toggle.classList.remove('active');
-                navMenu.classList.remove('open');
-            });
-        });
-
-        document.addEventListener('click', (e) => {
-            if (!navMenu.contains(e.target) && !toggle.contains(e.target) && navMenu.classList.contains('open')) {
-                toggle.classList.remove('active');
-                navMenu.classList.remove('open');
-            }
-        });
-    }
-
-    // ------------------------------------------------------------------------
-    // 8. Interactive Particle Stardust Background (Subtle Stardust)
+    // 9. Interactive Particle Stardust Background (Battery & Mobile Friendly)
     // ------------------------------------------------------------------------
     class CosmicParticles {
         constructor() {
             this.canvas = document.getElementById('galaxyCanvas');
-            if (!this.canvas) return;
+            if (!this.canvas || prefersReducedMotion) {
+                if (this.canvas) this.canvas.style.display = 'none';
+                return;
+            }
 
             this.ctx = this.canvas.getContext('2d');
             this.particles = [];
             this.mouseX = -1000;
             this.mouseY = -1000;
+            this.rafId = null;
 
             this.resize();
             this.init();
-            this.animate();
+            this.start();
 
-            window.addEventListener('resize', () => this.resize());
-            window.addEventListener('mousemove', (e) => {
-                this.mouseX = e.clientX;
-                this.mouseY = e.clientY;
+            let resizeTimer;
+            window.addEventListener(
+                'resize',
+                () => {
+                    clearTimeout(resizeTimer);
+                    resizeTimer = setTimeout(() => {
+                        this.resize();
+                        this.init();
+                    }, 200);
+                },
+                { passive: true }
+            );
+
+            if (!isCoarsePointer) {
+                window.addEventListener(
+                    'mousemove',
+                    (e) => {
+                        this.mouseX = e.clientX;
+                        this.mouseY = e.clientY;
+                    },
+                    { passive: true }
+                );
+            }
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    this.stop();
+                } else {
+                    this.start();
+                }
             });
         }
 
@@ -541,42 +695,61 @@
 
         init() {
             this.particles = [];
-            const count = Math.min(65, Math.floor((this.canvas.width * this.canvas.height) / 20000));
+            const isSmall = this.canvas.width <= 768;
+            const maxCount = isSmall ? 18 : 55;
+            const count = Math.min(maxCount, Math.floor((this.canvas.width * this.canvas.height) / 22000));
 
             for (let i = 0; i < count; i++) {
                 this.particles.push({
                     x: Math.random() * this.canvas.width,
                     y: Math.random() * this.canvas.height,
-                    radius: Math.random() * 1.5 + 0.5,
-                    alpha: Math.random() * 0.5 + 0.2,
-                    baseAlpha: Math.random() * 0.5 + 0.2,
-                    vx: (Math.random() - 0.5) * 0.3,
-                    vy: (Math.random() - 0.5) * 0.3,
+                    radius: Math.random() * 1.4 + 0.5,
+                    alpha: Math.random() * 0.45 + 0.2,
+                    baseAlpha: Math.random() * 0.45 + 0.2,
+                    vx: (Math.random() - 0.5) * (isSmall ? 0.22 : 0.3),
+                    vy: (Math.random() - 0.5) * (isSmall ? 0.22 : 0.3),
                     color: Math.random() > 0.4 ? '255, 255, 255' : '210, 220, 235',
                 });
+            }
+        }
+
+        start() {
+            if (!this.rafId) {
+                this.animate();
+            }
+        }
+
+        stop() {
+            if (this.rafId) {
+                cancelAnimationFrame(this.rafId);
+                this.rafId = null;
             }
         }
 
         animate() {
             this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
-            for (let p of this.particles) {
+            for (let i = 0; i < this.particles.length; i++) {
+                const p = this.particles[i];
                 p.x += p.vx;
                 p.y += p.vy;
 
                 if (p.x < 0) p.x = this.canvas.width;
-                if (p.x > this.canvas.width) p.x = 0;
+                else if (p.x > this.canvas.width) p.x = 0;
                 if (p.y < 0) p.y = this.canvas.height;
-                if (p.y > this.canvas.height) p.y = 0;
+                else if (p.y > this.canvas.height) p.y = 0;
 
-                const dx = this.mouseX - p.x;
-                const dy = this.mouseY - p.y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (!isCoarsePointer) {
+                    const dx = this.mouseX - p.x;
+                    const dy = this.mouseY - p.y;
+                    const distSq = dx * dx + dy * dy;
 
-                if (dist < 120) {
-                    p.alpha = Math.min(1, p.baseAlpha + (120 - dist) / 120 * 0.5);
-                } else {
-                    p.alpha = p.baseAlpha;
+                    if (distSq < 14400) {
+                        const dist = Math.sqrt(distSq);
+                        p.alpha = Math.min(1, p.baseAlpha + ((120 - dist) / 120) * 0.5);
+                    } else {
+                        p.alpha = p.baseAlpha;
+                    }
                 }
 
                 this.ctx.beginPath();
@@ -585,21 +758,23 @@
                 this.ctx.fill();
             }
 
-            requestAnimationFrame(() => this.animate());
+            this.rafId = requestAnimationFrame(() => this.animate());
         }
     }
 
     // ------------------------------------------------------------------------
-    // 9. Document Ready Initialization
+    // 10. Document Ready Initialization
     // ------------------------------------------------------------------------
     document.addEventListener('DOMContentLoaded', () => {
         initSmoothScroll();
         initBackgroundVideo();
+        initScrollChrome();
         initGsapAnimations();
         initCardSpotlight();
         initMagneticButtons();
-        new LanguageSwitcher();
+        initMobileBottomNav();
         initMobileNav();
+        new LanguageSwitcher();
         new CosmicParticles();
     });
 })();
