@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Works | Galaxy Web Dev - Flagship Web Applications & Digital Architectures</title>
+    <meta name="description" content="Explore live production websites engineered by Galaxy Web Dev: Luxury e-commerce, EdTech platforms, enterprise portals, and bespoke web applications.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Full Viewport Video Background -->
+    <div class="video-bg-container">
+        <video class="video-bg" autoplay muted loop playsinline preload="metadata">
+            <source src="assets/video/galaxy-bg.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+        <div class="cosmic-mesh"></div>
+        <div class="noise-overlay"></div>
+    </div>
+    <canvas id="galaxyCanvas"></canvas>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar" id="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="logo" aria-label="Galaxy Web Dev Home">
+                    <img src="assets/images/logo.jpg" alt="Galaxy Web Logo" class="logo-img">
+                    <span class="logo-text">Galaxy Web<span class="logo-dot">.</span></span>
+                </a>
+
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link" data-en="Home" data-fr="Accueil" data-ar="الرئيسية">Home</a></li>
+                    <li><a href="services.html" class="nav-link" data-en="Services" data-fr="Services" data-ar="الخدمات">Services</a></li>
+                    <li><a href="why-us.html" class="nav-link" data-en="Why Us" data-fr="Pourquoi Nous" data-ar="لماذا نحن">Why Us</a></li>
+                    <li><a href="my-works.html" class="nav-link active" data-en="My Works" data-fr="Mes Réalisations" data-ar="أعمالي">My Works</a></li>
+                    <li><a href="about.html" class="nav-link" data-en="About" data-fr="À Propos" data-ar="من نحن">About</a></li>
+                    <li><a href="contact.html" class="nav-link" data-en="Contact" data-fr="Contact" data-ar="اتصل بنا">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <div class="language-selector" role="group" aria-label="Language selection">
+                        <button class="lang-btn active" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="fr">FR</button>
+                        <button class="lang-btn" data-lang="ar">AR</button>
+                    </div>
+                    <a href="contact.html" class="btn btn-nav-contact" data-en="Let's Talk" data-fr="Parlons-en" data-ar="تحدث معنا">Let's Talk</a>
+                    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="works-hero-section">
+            <div class="works-hero-container">
+                <div class="hero-badge">
+                    <span class="badge-pulse"></span>
+                    <span data-en="Production Portfolio • 100% Bespoke Client Projects" 
+                          data-fr="Portfolio de Production • 100% Projets Clients Sur Mesure" 
+                          data-ar="معرض الأعمال الحية • مشاريع حقيقية 100% لعملائنا">
+                        Production Portfolio • 100% Bespoke Client Projects
+                    </span>
+                </div>
+
+                <h1 class="hero-title" style="margin-top: 1.25rem;">
+                    <span data-en="Real Websites." data-fr="Sites Clients Réels." data-ar="مواقع حقيقية ناجحة.">Real Websites.</span><br>
+                    <span class="gradient-text" data-en="Engineered for Impact." data-fr="Conçus Pour l'Excellence." data-ar="صُممت بإتقان وتميز.">Engineered for Impact.</span>
+                </h1>
+
+                <p class="hero-desc" style="max-width: 780px; margin: 1.25rem auto 0 auto;"
+                   data-en="Explore our curated showcase of live production websites. From high-fashion e-commerce and EdTech platforms to corporate enterprise systems and luxury architectural portals."
+                   data-fr="Explorez notre sélection de sites web en production. Du e-commerce haute couture aux plateformes EdTech, en passant par les portails d'entreprise et l'immobilier de prestige."
+                   data-ar="استكشف نخبة من المواقع الإلكترونية الحقيقية التي صممناها وطورناها لعملائنا، من منصات التجارة الإلكترونية الفاخرة وتطبيقات التعليم إلى بوابات الشركات والمشاريع السياحية.">
+                    Explore our curated showcase of live production websites. From high-fashion e-commerce and EdTech platforms to corporate enterprise systems and luxury architectural portals.
+                </p>
+
+                <!-- Live Metrics Bar -->
+                <div class="works-metrics-bar">
+                    <div class="work-metric-item">
+                        <i class="fas fa-layer-group"></i>
+                        <span><strong data-en="7+ Flagship" data-fr="7+ Projets Phares" data-ar="7+ مواقع رائدة">7+ Flagship</strong> <span data-en="Sites Shipped" data-fr="Livrés" data-ar="منجزة">Sites Shipped</span></span>
+                    </div>
+                    <div class="work-metric-divider"></div>
+                    <div class="work-metric-item">
+                        <i class="fas fa-code"></i>
+                        <span><strong data-en="100% Bespoke" data-fr="100% Sur Mesure" data-ar="100% كود مخصص">100% Bespoke</strong> <span data-en="Architecture" data-fr="Architecture" data-ar="بنية برمجية">Architecture</span></span>
+                    </div>
+                    <div class="work-metric-divider"></div>
+                    <div class="work-metric-item">
+                        <i class="fas fa-bolt"></i>
+                        <span><strong data-en="High-Speed" data-fr="Ultra-Rapide" data-ar="سرعة فائقة">High-Speed</strong> <span data-en="Performance" data-fr="Performance" data-ar="أداء متميز">Performance</span></span>
+                    </div>
+                    <div class="work-metric-divider"></div>
+                    <div class="work-metric-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span><strong data-en="Fully Responsive" data-fr="Totalement Responsive" data-ar="متجاوب بالكامل">Fully Responsive</strong> <span data-en="Across Devices" data-fr="Tous Écrans" data-ar="لكافة الشاشات">Across Devices</span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sticky Controls / Filter & Search -->
+        <section class="works-controls-section" id="controlsSection">
+            <div class="works-controls-container">
+                <div class="works-filters" role="tablist">
+                    <button class="filter-btn active" data-filter="all" role="tab">
+                        <i class="fas fa-border-all"></i>
+                        <span data-en="All Projects" data-fr="Tous les Projets" data-ar="كل المشاريع">All Projects</span>
+                        <span class="count-badge">7</span>
+                    </button>
+                    <button class="filter-btn" data-filter="ecommerce" role="tab">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span data-en="E-Commerce" data-fr="E-Commerce" data-ar="متاجر إلكترونية">E-Commerce</span>
+                        <span class="count-badge">2</span>
+                    </button>
+                    <button class="filter-btn" data-filter="edtech" role="tab">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span data-en="EdTech & SaaS" data-fr="EdTech & SaaS" data-ar="منصات تعليمية">EdTech & SaaS</span>
+                        <span class="count-badge">1</span>
+                    </button>
+                    <button class="filter-btn" data-filter="enterprise" role="tab">
+                        <i class="fas fa-building"></i>
+                        <span data-en="Enterprise & Events" data-fr="Entreprise & Événements" data-ar="شركات وفعاليات">Enterprise & Events</span>
+                        <span class="count-badge">1</span>
+                    </button>
+                    <button class="filter-btn" data-filter="luxury" role="tab">
+                        <i class="fas fa-gem"></i>
+                        <span data-en="Luxury & Living" data-fr="Luxe & Résidences" data-ar="فخامة وإقامات">Luxury & Living</span>
+                        <span class="count-badge">1</span>
+                    </button>
+                    <button class="filter-btn" data-filter="automotive" role="tab">
+                        <i class="fas fa-caravan"></i>
+                        <span data-en="Automotive & Travel" data-fr="Vans & Aventure" data-ar="سيارات وسفر">Automotive & Travel</span>
+                        <span class="count-badge">1</span>
+                    </button>
+                    <button class="filter-btn" data-filter="cultural" role="tab">
+                        <i class="fas fa-landmark"></i>
+                        <span data-en="Culture & Heritage" data-fr="Culture & Patrimoine" data-ar="ثقافة وتراث">Culture & Heritage</span>
+                        <span class="count-badge">1</span>
+                    </button>
+                </div>
+
+                <div class="works-search-wrap">
+                    <i class="fas fa-search works-search-icon"></i>
+                    <input type="text" class="works-search-input" id="worksSearchInput" 
+                           placeholder="Search projects or tech..." 
+                           data-en="Search projects or tech..."
+                           data-fr="Rechercher un projet ou techno..."
+                           data-ar="ابحث عن مشروع أو تقنية...">
+                </div>
+            </div>
+        </section>
+
+        <!-- Works Grid Section -->
+        <section class="works-grid-section">
+            <div class="works-grid-container">
+                <div class="works-grid" id="worksGrid">
+
+                    <!-- PROJECT 1: ZINA MODE -->
+                    <article class="work-card" data-category="ecommerce" data-title="Zina Mode" data-tags="fashion streetwear e-commerce boutique clothing cart shop">
+                        <div class="browser-top-bar">
+                            <div class="browser-dots">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot yellow"></span>
+                                <span class="browser-dot green"></span>
+                            </div>
+                            <div class="browser-address">
+                                <i class="fas fa-lock"></i>
+                                <span>https://zinamode.dz</span>
+                            </div>
+                            <div class="browser-status">
+                                <span class="live-pulse"></span>
+                                <span data-en="Live Site" data-fr="En Ligne" data-ar="موقع حي">Live Site</span>
+                            </div>
+                        </div>
+
+                        <div class="work-thumbnail-container" onclick="openLightbox(0)">
+                            <img src="assets/images/works/zina-mode.jpg" alt="Zina Mode - Luxury Streetwear E-Commerce" class="work-thumbnail-img" loading="lazy">
+                            <div class="work-thumbnail-overlay">
+                                <button class="overlay-action-btn" title="Inspect Fullscreen Screenshot">
+                                    <i class="fas fa-search-plus"></i>
+                                    <span data-en="Inspect" data-fr="Inspecter" data-ar="تكبير">Inspect</span>
+                                </button>
+                                <button class="overlay-action-btn secondary" onclick="event.stopPropagation(); openLightbox(0, true)" title="Watch Video Demo">
+                                    <i class="fas fa-play"></i>
+                                    <span data-en="Video Demo" data-fr="Démo Vidéo" data-ar="فيديو">Video Demo</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="work-body">
+                            <div class="work-category-row">
+                                <span class="work-category-badge">
+                                    <i class="fas fa-tshirt"></i> E-Commerce & Mode
+                                </span>
+                                <span class="work-tagline" data-en="Luxury Streetwear" data-fr="Mode Haute Couture" data-ar="أزياء فاخرة">Luxury Streetwear</span>
+                            </div>
+
+                            <h2 class="work-title">Zina Mode</h2>
+
+                            <p class="work-desc"
+                               data-en="Ultra-modern dark aesthetic fashion e-commerce featuring 'Le Portant' (an interactive virtual clothing rack carousel), smooth category filtering (Hoodies, Jackets, Pants), live cart workflows, and Algerian Dinar pricing."
+                               data-fr="Boutique en ligne haut de gamme au design sombre sophistiqué avec le concept 'Le Portant' (carrousel virtuel interactif), filtres dynamiques, gestion de panier et devise en Dinar Algérien."
+                               data-ar="متجر إلكتروني فاخر للأزياء بتصميم داكن استثنائي يتميز بـ 'Le Portant' (علاقة ملابس تفاعلية افتراضية)، وتصفية فورية للمنتجات وسلة تسوق سلسة بالدينار الجزائري.">
+                                Ultra-modern dark aesthetic fashion e-commerce featuring 'Le Portant' (an interactive virtual clothing rack carousel), smooth category filtering (Hoodies, Jackets, Pants), live cart workflows, and Algerian Dinar pricing.
+                            </p>
+
+                            <div class="work-features-list">
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Le Portant Carousel</span>
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Dark Luxury UI</span>
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Real-time Currency</span>
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Instant Filter</span>
+                            </div>
+
+                            <div class="work-tech-stack">
+                                <span class="tech-tag">HTML5 / CSS3</span>
+                                <span class="tech-tag">JavaScript ES6+</span>
+                                <span class="tech-tag">Glassmorphic UI</span>
+                                <span class="tech-tag">Interactive Carousel</span>
+                            </div>
+
+                            <div class="work-card-footer">
+                                <span style="font-size: 0.8rem; color: var(--text-muted);"><i class="fas fa-check" style="color: #27c93f; margin-right: 4px;"></i> Production Ready</span>
+                                <button class="btn btn-cosmic card-cta-btn" onclick="openLightbox(0)">
+                                    <span data-en="View Project" data-fr="Voir Projet" data-ar="عرض المشروع">View Project</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PROJECT 2: TAKI DECO -->
+                    <article class="work-card" data-category="ecommerce" data-title="Taki Deco" data-tags="furniture decoration interior exterior rattan oak tipaza kolea catalog shop">
+                        <div class="browser-top-bar">
+                            <div class="browser-dots">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot yellow"></span>
+                                <span class="browser-dot green"></span>
+                            </div>
+                            <div class="browser-address">
+                                <i class="fas fa-lock"></i>
+                                <span>https://takideco.dz</span>
+                            </div>
+                            <div class="browser-status">
+                                <span class="live-pulse"></span>
+                                <span data-en="Live Site" data-fr="En Ligne" data-ar="موقع حي">Live Site</span>
+                            </div>
+                        </div>
+
+                        <div class="work-thumbnail-container" onclick="openLightbox(1)">
+                            <img src="assets/images/works/taki-deco.jpg" alt="Taki Deco - Luxury Furniture & Outdoor Living" class="work-thumbnail-img" loading="lazy">
+                            <div class="work-thumbnail-overlay">
+                                <button class="overlay-action-btn" title="Inspect Fullscreen Screenshot">
+                                    <i class="fas fa-search-plus"></i>
+                                    <span data-en="Inspect" data-fr="Inspecter" data-ar="تكبير">Inspect</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="work-body">
+                            <div class="work-category-row">
+                                <span class="work-category-badge">
+                                    <i class="fas fa-couch"></i> Mobilier & Décoration
+                                </span>
+                                <span class="work-tagline" data-en="Handcrafted Living" data-fr="Mobilier Fait Main" data-ar="أثاث راقٍ">Handcrafted Living</span>
+                            </div>
+
+                            <h2 class="work-title">Taki Deco</h2>
+
+                            <p class="work-desc"
+                               data-en="Dynamic furniture catalog and ordering ecosystem for handcrafted solid oak and woven rattan outdoor collections across Tipaza and Kolea, with live dimensions, negotiation badges, and fast WhatsApp dispatch."
+                               data-fr="Catalogue en ligne interactif de mobilier d'extérieur et chêne massif pour Tipaza et Koléa, avec spécifications techniques des dimensions et commande instantanée via WhatsApp."
+                               data-ar="كتالوج رقمي تفاعلي لأثاث الحدائق والديكور المصنوع من خشب البلوط والراتان في تيبازة والقليعة، مع تفاصيل المقاسات الدقيقة وطلب فوري مباشر.">
+                                Dynamic furniture catalog and ordering ecosystem for handcrafted solid oak and woven rattan outdoor collections across Tipaza and Kolea, with live dimensions, negotiation badges, and fast WhatsApp dispatch.
+                            </p>
+
+                            <div class="work-features-list">
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Live Dimension Matrix</span>
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> WhatsApp Direct Order</span>
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> High-Res Photo Grid</span>
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Stock Status</span>
+                            </div>
+
+                            <div class="work-tech-stack">
+                                <span class="tech-tag">HTML5 / CSS Grid</span>
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">WhatsApp API Integration</span>
+                                <span class="tech-tag">Mobile Responsive</span>
+                            </div>
+
+                            <div class="work-card-footer">
+                                <span style="font-size: 0.8rem; color: var(--text-muted);"><i class="fas fa-check" style="color: #27c93f; margin-right: 4px;"></i> Production Ready</span>
+                                <button class="btn btn-cosmic card-cta-btn" onclick="openLightbox(1)">
+                                    <span data-en="View Project" data-fr="Voir Projet" data-ar="عرض المشروع">View Project</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PROJECT 3: CARAVANE KOUINI -->
+                    <article class="work-card" data-category="automotive" data-title="Caravane Kouini" data-tags="van life camper conversion adventure rental fourgon travel travel">
+                        <div class="browser-top-bar">
+                            <div class="browser-dots">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot yellow"></span>
+                                <span class="browser-dot green"></span>
+                            </div>
+                            <div class="browser-address">
+                                <i class="fas fa-lock"></i>
+                                <span>https://caravanekouini.dz</span>
+                            </div>
+                            <div class="browser-status">
+                                <span class="live-pulse"></span>
+                                <span data-en="Live Site" data-fr="En Ligne" data-ar="موقع حي">Live Site</span>
+                            </div>
+                        </div>
+
+                        <div class="work-thumbnail-container" onclick="openLightbox(2)">
+                            <img src="assets/images/works/caravane-kouini.jpg" alt="Caravane Kouini - Custom Camper Van Conversions & Rentals" class="work-thumbnail-img" loading="lazy">
+                            <div class="work-thumbnail-overlay">
+                                <button class="overlay-action-btn" title="Inspect Fullscreen Screenshot">
+                                    <i class="fas fa-search-plus"></i>
+                                    <span data-en="Inspect" data-fr="Inspecter" data-ar="تكبير">Inspect</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="work-body">
+                            <div class="work-category-row">
+                                <span class="work-category-badge">
+                                    <i class="fas fa-caravan"></i> Aménagement & Voyage
+                                </span>
+                                <span class="work-tagline" data-en="Bespoke Camper Vans" data-fr="Aménagement Sur Mesure" data-ar="تجهيز فانات السفر">Bespoke Camper Vans</span>
+                            </div>
+
+                            <h2 class="work-title">Caravane Kouini</h2>
+
+                            <p class="work-desc"
+                               data-en="Specialized adventure vehicle platform showcasing custom bespoke camper conversions (Grands Fourgons & Petits Vans) and nomadic travel rentals, with interior walkthrough galleries and layout reservation forms."
+                               data-fr="Plateforme spécialisée dans l'aménagement de vans sur mesure (Grands Fourgons & Petits Vans) et la location nomade, avec visite des configurations intérieures et devis personnalisés."
+                               data-ar="منصة متخصصة لتجهيز وتعديل شاحنات وفانات التخييم والسفر (شاحنات كبيرة وفانات صغيرة) وتأجيرها مع جولات داخلية واستمارة حجز مخصصة.">
+                                Specialized adventure vehicle platform showcasing custom bespoke camper conversions (Grands Fourgons & Petits Vans) and nomadic travel rentals, with interior walkthrough galleries and layout reservation forms.
+                            </p>
+
+                            <div class="work-features-list">
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Modular Layout Showcase</span>
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Van Rental Booking</span>
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Custom Quote Engine</span>
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Admin Management</span>
+                            </div>
+
+                            <div class="work-tech-stack">
+                                <span class="tech-tag">HTML5 / CSS3</span>
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">Interactive Gallery</span>
+                                <span class="tech-tag">Reservation Forms</span>
+                            </div>
+
+                            <div class="work-card-footer">
+                                <span style="font-size: 0.8rem; color: var(--text-muted);"><i class="fas fa-check" style="color: #27c93f; margin-right: 4px;"></i> Production Ready</span>
+                                <button class="btn btn-cosmic card-cta-btn" onclick="openLightbox(2)">
+                                    <span data-en="View Project" data-fr="Voir Projet" data-ar="عرض المشروع">View Project</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PROJECT 4: FESTIVALHABIT -->
+                    <article class="work-card" data-category="cultural" data-title="FestivalHabit" data-tags="cultural ministry algerian traditional costume festival heritage event portal">
+                        <div class="browser-top-bar">
+                            <div class="browser-dots">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot yellow"></span>
+                                <span class="browser-dot green"></span>
+                            </div>
+                            <div class="browser-address">
+                                <i class="fas fa-lock"></i>
+                                <span>https://festivalhabit.dz</span>
+                            </div>
+                            <div class="browser-status">
+                                <span class="live-pulse"></span>
+                                <span data-en="Live Site" data-fr="En Ligne" data-ar="موقع حي">Live Site</span>
+                            </div>
+                        </div>
+
+                        <div class="work-thumbnail-container" onclick="openLightbox(3)">
+                            <img src="assets/images/works/festival-habit.png" alt="FestivalHabit - Algerian Traditional Costume National Festival" class="work-thumbnail-img" loading="lazy">
+                            <div class="work-thumbnail-overlay">
+                                <button class="overlay-action-btn" title="Inspect Fullscreen Screenshot">
+                                    <i class="fas fa-search-plus"></i>
+                                    <span data-en="Inspect" data-fr="Inspecter" data-ar="تكبير">Inspect</span>
+                                </button>
+                                <button class="overlay-action-btn secondary" onclick="event.stopPropagation(); openLightbox(3, true)" title="Watch Video Demo">
+                                    <i class="fas fa-play"></i>
+                                    <span data-en="Video Demo" data-fr="Démo Vidéo" data-ar="فيديو">Video Demo</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="work-body">
+                            <div class="work-category-row">
+                                <span class="work-category-badge">
+                                    <i class="fas fa-landmark"></i> Culture & Patrimoine
+                                </span>
+                                <span class="work-tagline" data-en="Ministry of Culture" data-fr="Ministère de la Culture" data-ar="وزارة الثقافة والفنون">Ministry of Culture</span>
+                            </div>
+
+                            <h2 class="work-title">FestivalHabit</h2>
+
+                            <p class="work-desc"
+                               data-en="Official bilingual cultural web portal for the Algerian National Festival of Traditional Costume, organized under the Ministry of Culture, presenting heritage archives, symposium schedules, and participant registrations."
+                               data-fr="Portail web institutionnel bilingue du Festival Culturel National du Costume Traditionnel Algérien sous le Ministère de la Culture, avec archives du patrimoine et inscription aux ateliers."
+                               data-ar="الموقع الرسمي للمهرجان الثقافي الوطني للزي التقليدي الجزائري تحت إشراف وزارة الثقافة والفنون، لعرض التراث والأزياء التاريخية وجداول الفعاليات والتسجيل الإلكتروني.">
+                                Official bilingual cultural web portal for the Algerian National Festival of Traditional Costume, organized under the Ministry of Culture, presenting heritage archives, symposium schedules, and participant registrations.
+                            </p>
+
+                            <div class="work-features-list">
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Official Ministry Identity</span>
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Bilingual Arabic & French</span>
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Program Schedule</span>
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Cultural Archives</span>
+                            </div>
+
+                            <div class="work-tech-stack">
+                                <span class="tech-tag">Bilingual Architecture</span>
+                                <span class="tech-tag">HTML5 / CSS3</span>
+                                <span class="tech-tag">RTL Native Support</span>
+                                <span class="tech-tag">Accessible Typography</span>
+                            </div>
+
+                            <div class="work-card-footer">
+                                <span style="font-size: 0.8rem; color: var(--text-muted);"><i class="fas fa-check" style="color: #27c93f; margin-right: 4px;"></i> Production Ready</span>
+                                <button class="btn btn-cosmic card-cta-btn" onclick="openLightbox(3)">
+                                    <span data-en="View Project" data-fr="Voir Projet" data-ar="عرض المشروع">View Project</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PROJECT 5: SMARTSTUDYDZ -->
+                    <article class="work-card" data-category="edtech" data-title="SmartStudyDZ" data-tags="edtech education baccalaureate algeria map learning students study leaderboard">
+                        <div class="browser-top-bar">
+                            <div class="browser-dots">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot yellow"></span>
+                                <span class="browser-dot green"></span>
+                            </div>
+                            <div class="browser-address">
+                                <i class="fas fa-lock"></i>
+                                <span>https://smartstudydz.com</span>
+                            </div>
+                            <div class="browser-status">
+                                <span class="live-pulse"></span>
+                                <span data-en="Live Site" data-fr="En Ligne" data-ar="موقع حي">Live Site</span>
+                            </div>
+                        </div>
+
+                        <div class="work-thumbnail-container" onclick="openLightbox(4)">
+                            <img src="assets/images/works/smart-study-dz.jpg" alt="SmartStudyDZ - Interactive BAC Learning Platform" class="work-thumbnail-img" loading="lazy">
+                            <div class="work-thumbnail-overlay">
+                                <button class="overlay-action-btn" title="Inspect Fullscreen Screenshot">
+                                    <i class="fas fa-search-plus"></i>
+                                    <span data-en="Inspect" data-fr="Inspecter" data-ar="تكبير">Inspect</span>
+                                </button>
+                                <button class="overlay-action-btn secondary" onclick="event.stopPropagation(); openLightbox(4, true)" title="Watch Video Demo">
+                                    <i class="fas fa-play"></i>
+                                    <span data-en="Video Demo" data-fr="Démo Vidéo" data-ar="فيديو">Video Demo</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="work-body">
+                            <div class="work-category-row">
+                                <span class="work-category-badge">
+                                    <i class="fas fa-graduation-cap"></i> EdTech & E-Learning
+                                </span>
+                                <span class="work-tagline" data-en="National BAC Platform" data-fr="Plateforme BAC Nationale" data-ar="منصة البكالوريا الأولى">National BAC Platform</span>
+                            </div>
+
+                            <h2 class="work-title">SmartStudyDZ</h2>
+
+                            <p class="work-desc"
+                               data-en="Innovative Algerian educational platform engineered for Baccalaureate students, featuring an interactive 58-Wilaya national map, dynamic Top 15 national student leaderboard, revision resources, and community feedback."
+                               data-fr="Plateforme éducative de référence pour les candidats au Baccalauréat, avec carte interactive des 58 wilayas, classement national en temps réel du Top 15 et banque de ressources de révision."
+                               data-ar="أقوى منصة تعليمية جزائرية للباكالوريا، تتميز بخريطة تفاعلية لـ 58 ولاية للتواصل بين الطلاب، ولوحة شرف مباشرة لأفضل 15 تلميذاً على مستوى الوطن وموارد تدريبية متقدمة.">
+                                Innovative Algerian educational platform engineered for Baccalaureate students, featuring an interactive 58-Wilaya national map, dynamic Top 15 national student leaderboard, revision resources, and community feedback.
+                            </p>
+
+                            <div class="work-features-list">
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> 58-Wilaya Interactive Map</span>
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Real-time Leaderboard</span>
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Student Review Engine</span>
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Full App Ecosystem</span>
+                            </div>
+
+                            <div class="work-tech-stack">
+                                <span class="tech-tag">Interactive SVG / Canvas Map</span>
+                                <span class="tech-tag">JavaScript ES6+</span>
+                                <span class="tech-tag">Dynamic Leaderboard</span>
+                                <span class="tech-tag">Mobile Responsive</span>
+                            </div>
+
+                            <div class="work-card-footer">
+                                <span style="font-size: 0.8rem; color: var(--text-muted);"><i class="fas fa-check" style="color: #27c93f; margin-right: 4px;"></i> Production Ready</span>
+                                <button class="btn btn-cosmic card-cta-btn" onclick="openLightbox(4)">
+                                    <span data-en="View Project" data-fr="Voir Projet" data-ar="عرض المشروع">View Project</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PROJECT 6: NAFTAL EVENTS -->
+                    <article class="work-card" data-category="enterprise" data-title="NAFTAL Events" data-tags="naftal enterprise corporate events registration booking hospitality portal energy">
+                        <div class="browser-top-bar">
+                            <div class="browser-dots">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot yellow"></span>
+                                <span class="browser-dot green"></span>
+                            </div>
+                            <div class="browser-address">
+                                <i class="fas fa-lock"></i>
+                                <span>https://events.naftal.dz</span>
+                            </div>
+                            <div class="browser-status">
+                                <span class="live-pulse"></span>
+                                <span data-en="Live Site" data-fr="En Ligne" data-ar="موقع حي">Live Site</span>
+                            </div>
+                        </div>
+
+                        <div class="work-thumbnail-container" onclick="openLightbox(5)">
+                            <img src="assets/images/works/naftal-events.jpg" alt="NAFTAL Events - Corporate Event & Hospitality Portal" class="work-thumbnail-img" loading="lazy">
+                            <div class="work-thumbnail-overlay">
+                                <button class="overlay-action-btn" title="Inspect Fullscreen Screenshot">
+                                    <i class="fas fa-search-plus"></i>
+                                    <span data-en="Inspect" data-fr="Inspecter" data-ar="تكبير">Inspect</span>
+                                </button>
+                                <button class="overlay-action-btn secondary" onclick="event.stopPropagation(); openLightbox(5, true)" title="Watch Video Demo">
+                                    <i class="fas fa-play"></i>
+                                    <span data-en="Video Demo" data-fr="Démo Vidéo" data-ar="فيديو">Video Demo</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="work-body">
+                            <div class="work-category-row">
+                                <span class="work-category-badge">
+                                    <i class="fas fa-building"></i> Entreprise & Événements
+                                </span>
+                                <span class="work-tagline" data-en="Enterprise Management" data-fr="Portail Entreprise" data-ar="بوابة مؤسساتية">Enterprise Management</span>
+                            </div>
+
+                            <h2 class="work-title">NAFTAL Events</h2>
+
+                            <p class="work-desc"
+                               data-en="Corporate event and seminar management portal built for NAFTAL community and corporate retreats, facilitating seamless session bookings, resort registrations, and attendee tracking with multilingual capabilities."
+                               data-fr="Portail d'entreprise pour les séminaires professionnels et villégiatures de NAFTAL, simplifiant les inscriptions aux sessions, le planning et la gestion des participants."
+                               data-ar="بوابة الفعاليات والمؤتمرات الرسمية لشركة نفطال (NAFTAL Events)، لإدارة جلسات السفر والملتقيات المهنية والتسجيل المباشر للموظفين مع دعم كامل لعدة لغات.">
+                                Corporate event and seminar management portal built for NAFTAL community and corporate retreats, facilitating seamless session bookings, resort registrations, and attendee tracking with multilingual capabilities.
+                            </p>
+
+                            <div class="work-features-list">
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Session Registration Flow</span>
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Trilingual (EN / FR / AR)</span>
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Employee Auth System</span>
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Resort Booking Engine</span>
+                            </div>
+
+                            <div class="work-tech-stack">
+                                <span class="tech-tag">Enterprise Portal</span>
+                                <span class="tech-tag">Multilingual Engine</span>
+                                <span class="tech-tag">Session Scheduler</span>
+                                <span class="tech-tag">Secure Auth</span>
+                            </div>
+
+                            <div class="work-card-footer">
+                                <span style="font-size: 0.8rem; color: var(--text-muted);"><i class="fas fa-check" style="color: #27c93f; margin-right: 4px;"></i> Production Ready</span>
+                                <button class="btn btn-cosmic card-cta-btn" onclick="openLightbox(5)">
+                                    <span data-en="View Project" data-fr="Voir Projet" data-ar="عرض المشروع">View Project</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PROJECT 7: RÉSIDENCES BOUCHAIR -->
+                    <article class="work-card" data-category="luxury" data-title="Résidences Bouchair" data-tags="luxury real estate residences hotel suite modern elegance hospitality architecture">
+                        <div class="browser-top-bar">
+                            <div class="browser-dots">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot yellow"></span>
+                                <span class="browser-dot green"></span>
+                            </div>
+                            <div class="browser-address">
+                                <i class="fas fa-lock"></i>
+                                <span>https://residencesbouchair.com</span>
+                            </div>
+                            <div class="browser-status">
+                                <span class="live-pulse"></span>
+                                <span data-en="Live Site" data-fr="En Ligne" data-ar="موقع حي">Live Site</span>
+                            </div>
+                        </div>
+
+                        <div class="work-thumbnail-container" onclick="openLightbox(6)">
+                            <img src="assets/images/works/bouchair-residences.jpg" alt="Résidences Bouchair - Ultra-Luxury Real Estate & Hospitality" class="work-thumbnail-img" loading="lazy">
+                            <div class="work-thumbnail-overlay">
+                                <button class="overlay-action-btn" title="Inspect Fullscreen Screenshot">
+                                    <i class="fas fa-search-plus"></i>
+                                    <span data-en="Inspect" data-fr="Inspecter" data-ar="تكبير">Inspect</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="work-body">
+                            <div class="work-category-row">
+                                <span class="work-category-badge">
+                                    <i class="fas fa-hotel"></i> Immobilier de Luxe
+                                </span>
+                                <span class="work-tagline" data-en="Prestige Hospitality" data-fr="Résidences Haut de Gamme" data-ar="إقامات فاخرة">Prestige Hospitality</span>
+                            </div>
+
+                            <h2 class="work-title">Résidences Bouchair</h2>
+
+                            <p class="work-desc"
+                               data-en="Ultra-luxury architectural web experience for high-end seaside residences ('Vivez dans l'élégance moderne'), offering contemporary suite virtual previews, concierge inquiries, and an integrated private administration portal."
+                               data-fr="Expérience architecturale d'exception pour résidences contemporaines de grand standing ('Vivez dans l'élégance moderne'), avec présentation des suites de luxe et espace administrateur."
+                               data-ar="بوابة عقارية وفندقية راقية للإقامات العصرية الفاخرة ('عش في الأناقة العصرية')، مع استعراض الأجنحة الساحلية، وحجوزات الكونسيرج ولوحة إدارة خاصة.">
+                                Ultra-luxury architectural web experience for high-end seaside residences ('Vivez dans l'élégance moderne'), offering contemporary suite virtual previews, concierge inquiries, and an integrated private administration portal.
+                            </p>
+
+                            <div class="work-features-list">
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Luxury Obsidian Aesthetic</span>
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Suite Overview Showcase</span>
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> VIP Concierge Contact</span>
+                                <span class="feature-chip"><i class="fas fa-check-circle"></i> Secure Admin Area</span>
+                            </div>
+
+                            <div class="work-tech-stack">
+                                <span class="tech-tag">HTML5 / CSS3 Glassmorphism</span>
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">Architectural Layout</span>
+                                <span class="tech-tag">Admin Dashboard</span>
+                            </div>
+
+                            <div class="work-card-footer">
+                                <span style="font-size: 0.8rem; color: var(--text-muted);"><i class="fas fa-check" style="color: #27c93f; margin-right: 4px;"></i> Production Ready</span>
+                                <button class="btn btn-cosmic card-cta-btn" onclick="openLightbox(6)">
+                                    <span data-en="View Project" data-fr="Voir Projet" data-ar="عرض المشروع">View Project</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- Empty State (Shown when search/filter yields 0) -->
+                <div class="works-empty-state" id="worksEmptyState" style="display: none;">
+                    <i class="fas fa-compass"></i>
+                    <h3 data-en="No projects match your search" data-fr="Aucun projet ne correspond à votre recherche" data-ar="لا توجد مشاريع تطابق بحثك">No projects match your search</h3>
+                    <p data-en="Try searching for a different keyword or select another category filter." data-fr="Essayez un autre mot-clé ou sélectionnez une autre catégorie." data-ar="يرجى تجربة كلمة بحث أخرى أو تغيير تصفية الفئة.">Try searching for a different keyword or select another category filter.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Banner -->
+        <section style="padding: 4.5rem 1.5rem 6rem; text-align: center; position: relative; z-index: 2;">
+            <div style="max-width: 900px; margin: 0 auto; padding: 3.5rem 2.5rem; background: rgba(14, 14, 18, 0.85); backdrop-filter: blur(25px); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius-xl); box-shadow: var(--shadow-card);">
+                <div class="hero-badge" style="margin-bottom: 1rem;">
+                    <span class="badge-pulse"></span>
+                    <span data-en="Next-Generation Digital Products" data-fr="Produits Numériques Nouvelle Génération" data-ar="منتجات رقمية للجيل القادم">Next-Generation Digital Products</span>
+                </div>
+                <h2 style="font-size: 2.2rem; font-family: var(--font-heading); color: #ffffff; margin-bottom: 1rem;"
+                    data-en="Ready to Build Your Flagship Website?"
+                    data-fr="Prêt à Créer Votre Site Phare ?"
+                    data-ar="هل أنت مستعد لإطلاق موقعك الاستثنائي القادم؟">
+                    Ready to Build Your Flagship Website?
+                </h2>
+                <p style="font-size: 1.05rem; color: var(--text-secondary); max-width: 650px; margin: 0 auto 2rem;"
+                   data-en="Let's engineer a high-performance web experience tailored specifically to your brand, audience, and revenue goals."
+                   data-fr="Concevons ensemble une expérience web ultra-performante taillée sur mesure pour votre marque et vos objectifs de croissance."
+                   data-ar="دعنا نبني لك تجربة ويب فائقة السرعة والأناقة ومصممة خصيصاً لهوية علامتك التجارية وتحقيق أعلى نسب نجاح.">
+                    Let's engineer a high-performance web experience tailored specifically to your brand, audience, and revenue goals.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
+                    <a href="contact.html" class="btn btn-cosmic btn-lg">
+                        <span data-en="Start Your Project" data-fr="Démarrer Votre Projet" data-ar="ابدأ مشروعك الآن">Start Your Project</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="services.html" class="btn btn-glass-dark btn-lg">
+                        <span data-en="Explore Our Services" data-fr="Découvrir Nos Services" data-ar="استكشف خدماتنا">Explore Our Services</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Interactive Lightbox Modal -->
+    <div class="works-lightbox-modal" id="worksLightboxModal" role="dialog" aria-modal="true" aria-label="Project Inspector">
+        <div class="lightbox-content-box">
+            <div class="lightbox-header">
+                <div class="lightbox-title-area">
+                    <h3 id="modalProjectTitle">Project Title</h3>
+                    <span id="modalProjectTagline">Tagline / Category</span>
+                </div>
+                <div class="lightbox-controls">
+                    <button class="lightbox-btn" id="modalToggleMediaBtn" onclick="toggleModalMediaType()" title="Switch View" style="display: none; width: auto; padding: 0 14px; border-radius: 20px; font-size: 0.8rem; gap: 6px;">
+                        <i class="fas fa-play"></i> <span id="modalToggleLabel">Watch Video</span>
+                    </button>
+                    <button class="lightbox-btn lightbox-btn-close" onclick="closeLightbox()" title="Close (ESC)">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="lightbox-media-area">
+                <button class="lightbox-nav-btn prev" onclick="navigateLightbox(-1)" title="Previous Project (Left Arrow)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <img id="modalProjectImage" src="" alt="Project Fullscreen Preview">
+                <video id="modalProjectVideo" controls playsinline style="display: none;" preload="metadata"></video>
+                
+                <button class="lightbox-nav-btn next" onclick="navigateLightbox(1)" title="Next Project (Right Arrow)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="lightbox-footer-info">
+                <div class="lightbox-features-chips" id="modalFeaturesChips">
+                    <!-- Injected dynamically -->
+                </div>
+                <div>
+                    <a href="contact.html" class="btn btn-cosmic card-cta-btn">
+                        <span data-en="Build Something Similar" data-fr="Créer Un Projet Similaire" data-ar="اصنع مشروعاً مماثلاً">Build Something Similar</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <img src="assets/images/logo.jpg" alt="Galaxy Web Logo" class="logo-img">
+                    <span class="logo-text">Galaxy Web<span class="logo-dot">.</span></span>
+                </a>
+                <p data-en="© 2026 Galaxy Web Dev. All rights reserved." data-fr="© 2026 Galaxy Web Dev. Tous droits réservés." data-ar="© 2026 Galaxy Web Dev. جميع الحقوق محفوظة.">© 2026 Galaxy Web Dev. All rights reserved.</p>
+            </div>
+            <div class="social-links">
+                <a href="https://wa.me/213673202503" target="_blank" rel="noopener noreferrer" class="social-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.instagram.com/galaxysoftdz" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="js/libs/lenis.min.js"></script>
+    <script src="js/libs/gsap.min.js"></script>
+    <script src="js/libs/ScrollTrigger.min.js"></script>
+    <script src="js/script.js"></script>
+
+    <!-- Interactive Portfolio Logic -->
+    <script>
+    // Project Dataset with both high-res screenshots and recorded demo videos
+    const portfolioProjects = [
+        {
+            title: "Zina Mode",
+            tagline: "Luxury Streetwear & Interactive Fashion E-Commerce",
+            category: "E-Commerce & Mode",
+            image: "assets/images/works/zina-mode.jpg",
+            video: "my works/MY-boutique.mp4",
+            url: "https://zinamode.dz",
+            features: ["Interactive Virtual Rack", "Dark Luxury UI", "Real-time Currency", "Instant Filtering"]
+        },
+        {
+            title: "Taki Deco",
+            tagline: "Modern Oak & Outdoor Living Furniture Catalog",
+            category: "Mobilier & Décoration",
+            image: "assets/images/works/taki-deco.jpg",
+            video: null,
+            url: "https://takideco.dz",
+            features: ["Live Dimension Matrix", "WhatsApp Direct Order", "High-Res Photo Grid", "Stock Status"]
+        },
+        {
+            title: "Caravane Kouini",
+            tagline: "Bespoke Van Conversions & Adventure Rental Platform",
+            category: "Aménagement & Voyage",
+            image: "assets/images/works/caravane-kouini.jpg",
+            video: null,
+            url: "https://caravanekouini.dz",
+            features: ["Modular Layout Showcase", "Van Rental Booking", "Custom Quote Engine", "Admin Management"]
+        },
+        {
+            title: "FestivalHabit",
+            tagline: "Algerian Traditional Costume National Cultural Festival",
+            category: "Culture & Patrimoine",
+            image: "assets/images/works/festival-habit.png",
+            video: "my works/festival habit.mp4",
+            url: "https://festivalhabit.dz",
+            features: ["Official Ministry Identity", "Bilingual Arabic & French", "Program Schedule", "Cultural Archives"]
+        },
+        {
+            title: "SmartStudyDZ",
+            tagline: "Interactive Algerian BAC Prep & Leaderboard Hub",
+            category: "EdTech & E-Learning",
+            image: "assets/images/works/smart-study-dz.jpg",
+            video: "my works/smartStudydz .mp4",
+            url: "https://smartstudydz.com",
+            features: ["58-Wilaya Interactive Map", "Real-time Leaderboard", "Student Review Engine", "Full App Ecosystem"]
+        },
+        {
+            title: "NAFTAL Events",
+            tagline: "Corporate Event Management & Resort Session Portal",
+            category: "Entreprise & Événements",
+            image: "assets/images/works/naftal-events.jpg",
+            video: "my works/NAFTAL EVENTS .mp4",
+            url: "https://events.naftal.dz",
+            features: ["Session Registration Flow", "Trilingual (EN/FR/AR)", "Employee Auth System", "Resort Booking Engine"]
+        },
+        {
+            title: "Résidences Bouchair",
+            tagline: "Contemporary Ultra-Luxury Coastal Residences & Suites",
+            category: "Immobilier de Luxe",
+            image: "assets/images/works/bouchair-residences.jpg",
+            video: null,
+            url: "https://residencesbouchair.com",
+            features: ["Luxury Obsidian Aesthetic", "Suite Overview Showcase", "VIP Concierge Contact", "Secure Admin Area"]
+        }
+    ];
+
+    let currentProjectIdx = 0;
+    let showingVideo = false;
+
+    // Filter Functionality
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const searchInput = document.getElementById('worksSearchInput');
+    const workCards = document.querySelectorAll('.work-card');
+    const emptyState = document.getElementById('worksEmptyState');
+
+    function applyFilterAndSearch() {
+        const activeFilterBtn = document.querySelector('.filter-btn.active');
+        const activeCategory = activeFilterBtn ? activeFilterBtn.dataset.filter : 'all';
+        const searchTerm = (searchInput.value || '').trim().toLowerCase();
+
+        let visibleCount = 0;
+
+        workCards.forEach(card => {
+            const cardCat = card.dataset.category || '';
+            const cardTitle = (card.dataset.title || '').toLowerCase();
+            const cardTags = (card.dataset.tags || '').toLowerCase();
+            const cardText = card.textContent.toLowerCase();
+
+            const matchesCategory = (activeCategory === 'all' || cardCat === activeCategory);
+            const matchesSearch = !searchTerm || cardTitle.includes(searchTerm) || cardTags.includes(searchTerm) || cardText.includes(searchTerm);
+
+            if (matchesCategory && matchesSearch) {
+                card.style.display = 'flex';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        if (emptyState) {
+            emptyState.style.display = (visibleCount === 0) ? 'block' : 'none';
+        }
+
+        if (typeof ScrollTrigger !== 'undefined') {
+            ScrollTrigger.refresh();
+        }
+    }
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            applyFilterAndSearch();
+        });
+    });
+
+    if (searchInput) {
+        searchInput.addEventListener('input', applyFilterAndSearch);
+    }
+
+    // Lightbox / Project Inspector
+    const modal = document.getElementById('worksLightboxModal');
+    const modalTitle = document.getElementById('modalProjectTitle');
+    const modalTagline = document.getElementById('modalProjectTagline');
+    const modalImg = document.getElementById('modalProjectImage');
+    const modalVideo = document.getElementById('modalProjectVideo');
+    const modalToggleBtn = document.getElementById('modalToggleMediaBtn');
+    const modalToggleLabel = document.getElementById('modalToggleLabel');
+    const modalChips = document.getElementById('modalFeaturesChips');
+
+    function openLightbox(idx, startWithVideo = false) {
+        currentProjectIdx = (idx + portfolioProjects.length) % portfolioProjects.length;
+        const project = portfolioProjects[currentProjectIdx];
+
+        modalTitle.textContent = project.title;
+        modalTagline.textContent = project.tagline;
+
+        showingVideo = startWithVideo && !!project.video;
+
+        if (project.video) {
+            modalToggleBtn.style.display = 'inline-flex';
+            updateModalMediaDisplay(project);
+        } else {
+            modalToggleBtn.style.display = 'none';
+            showingVideo = false;
+            modalImg.style.display = 'block';
+            modalImg.src = project.image;
+            modalVideo.style.display = 'none';
+            modalVideo.pause();
+        }
+
+        // Render features
+        modalChips.innerHTML = project.features.map(f => `<span class="feature-chip"><i class="fas fa-check-circle"></i> ${f}</span>`).join('');
+
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function updateModalMediaDisplay(project) {
+        if (showingVideo && project.video) {
+            modalImg.style.display = 'none';
+            modalVideo.style.display = 'block';
+            modalVideo.src = project.video;
+            modalVideo.load();
+            modalVideo.play().catch(() => {});
+            modalToggleLabel.textContent = "Show Screenshot";
+            modalToggleBtn.querySelector('i').className = "fas fa-image";
+        } else {
+            modalVideo.pause();
+            modalVideo.style.display = 'none';
+            modalImg.style.display = 'block';
+            modalImg.src = project.image;
+            modalToggleLabel.textContent = "Watch Video";
+            modalToggleBtn.querySelector('i').className = "fas fa-play";
+        }
+    }
+
+    function toggleModalMediaType() {
+        const project = portfolioProjects[currentProjectIdx];
+        if (!project.video) return;
+        showingVideo = !showingVideo;
+        updateModalMediaDisplay(project);
+    }
+
+    function closeLightbox() {
+        modal.classList.remove('active');
+        modalVideo.pause();
+        modalVideo.src = "";
+        document.body.style.overflow = '';
+    }
+
+    function navigateLightbox(dir) {
+        openLightbox(currentProjectIdx + dir, false);
+    }
+
+    // Close on backdrop click
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            closeLightbox();
+        }
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('active')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+    });
+    </script>
+</body>
+</html>

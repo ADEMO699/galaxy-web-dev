@@ -1,86 +1,72 @@
 [
   {
+    "id": "1",
+    "type": "image",
+    "title": "Zina Mode",
+    "category": "ecommerce",
+    "tagline": "Luxury Streetwear & Interactive Fashion E-Commerce",
+    "src": "assets/images/works/zina-mode.jpg",
+    "video": "my works/MY-boutique.mp4",
+    "url": "https://zinamode.dz"
+  },
+  {
+    "id": "2",
+    "type": "image",
+    "title": "Taki Deco",
+    "category": "ecommerce",
+    "tagline": "Modern Oak & Outdoor Living Furniture Catalog",
+    "src": "assets/images/works/taki-deco.jpg",
+    "video": null,
+    "url": "https://takideco.dz"
+  },
+  {
+    "id": "3",
+    "type": "image",
+    "title": "Caravane Kouini",
+    "category": "automotive",
+    "tagline": "Bespoke Van Conversions & Adventure Rental Platform",
+    "src": "assets/images/works/caravane-kouini.jpg",
+    "video": null,
+    "url": "https://caravanekouini.dz"
+  },
+  {
+    "id": "4",
+    "type": "image",
+    "title": "FestivalHabit",
+    "category": "cultural",
+    "tagline": "Algerian Traditional Costume National Cultural Festival",
+    "src": "assets/images/works/festival-habit.png",
+    "video": "my works/festival habit.mp4",
+    "url": "https://festivalhabit.dz"
+  },
+  {
     "id": "5",
     "type": "image",
-    "title": "deco Site",
-    "src": "my works/Screenshot 2026-08-20 114654.png"
+    "title": "SmartStudyDZ",
+    "category": "edtech",
+    "tagline": "Interactive Algerian BAC Prep & Leaderboard Hub",
+    "src": "assets/images/works/smart-study-dz.jpg",
+    "video": "my works/smartStudydz .mp4",
+    "url": "https://smartstudydz.com"
   },
   {
     "id": "6",
     "type": "image",
-    "title": "Screenshot 6",
-    "src": "my works/Screenshot 2026-03-15 211908.png"
+    "title": "NAFTAL Events",
+    "category": "enterprise",
+    "tagline": "Corporate Event Management & Resort Session Portal",
+    "src": "assets/images/works/naftal-events.jpg",
+    "video": "my works/NAFTAL EVENTS .mp4",
+    "url": "https://events.naftal.dz"
   },
   {
     "id": "7",
     "type": "image",
-    "title": "Screenshot 7",
-    "src": "my works/Screenshot 2026-03-15 211932.png"
-  },
-  {
-    "id": "8",
-    "type": "image",
-    "title": "Screenshot 8",
-    "src": "my works/Screenshot 2026-03-15 211949.png"
-  },
-  {
-    "id": "9",
-    "type": "image",
-    "title": "Screenshot 9",
-    "src": "my works/Screenshot 2026-03-15 212007.png"
-  },
-  {
-    "id": "10",
-    "type": "image",
-    "title": "Screenshot 10",
-    "src": "my works/Screenshot 2026-03-15 212039.png"
-  },
-  {
-    "id": "11",
-    "type": "video",
-    "title": "Festival Habit",
-    "src": "my works/festival habit.mp4"
-  },
-  {
-    "id": "12",
-    "type": "video",
-    "title": "LinkedIn Project",
-    "src": "my works/interlinkedin .mp4"
-  },
-  {
-    "id": "13",
-    "type": "video",
-    "title": "My Boutique",
-    "src": "my works/MY-boutique.mp4"
-  },
-  {
-    "id": "14",
-    "type": "video",
-    "title": "NAFTAL Events",
-    "src": "my works/NAFTAL EVENTS .mp4"
-  },
-  {
-    "id": "15",
-    "type": "video",
-    "title": "Recording",
-    "src": "my works/Recording 2026-03-26 020351.mp4"
-  },
-  {
-    "id": "16",
-    "type": "video",
-    "title": "Smart Study DZ",
-    "src": "my works/smartStudydz .mp4"
-  },
-  {
-    "id": "17",
-    "type": "video",
-    "title": "Templates",
-    "src": "my works/templates.mp4"
-  },
-  {
-    "id": "local_1787226496039",
-    "type": "image",
-    "title": "arriere-plan-abstrait-sombre_1048-1920 (1)",
-    "src": "my works/arriere-plan-abstrait-sombre_1048-1920 (1).avif"
+    "title": "Résidences Bouchair",
+    "category": "luxury",
+    "tagline": "Contemporary Ultra-Luxury Coastal Residences & Suites",
+    "src": "assets/images/works/bouchair-residences.jpg",
+    "video": null,
+    "url": "https://residencesbouchair.com"
   }
 ]
