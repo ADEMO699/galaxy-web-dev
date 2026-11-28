@@ -2314,3 +2314,93 @@ html[lang="ar"] .works-search-icon {
     .lightbox-nav-btn.next { right: 0.5rem; }
 }
 
+
+/* Type Switcher Segmented Control */
+.works-type-nav {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(18, 18, 24, 0.75);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-full);
+    padding: 6px;
+    margin-bottom: 1.5rem;
+    gap: 6px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+.type-nav-btn {
+    padding: 0.65rem 1.4rem;
+    border-radius: var(--radius-full);
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    font-weight: 600;
+    font-family: var(--font-body);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.type-nav-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.type-nav-btn.active {
+    background: #ffffff;
+    color: #000000;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+}
+
+.type-nav-btn .badge-pill {
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    background: rgba(255, 255, 255, 0.15);
+    color: inherit;
+}
+
+.type-nav-btn.active .badge-pill {
+    background: rgba(0, 0, 0, 0.15);
+    color: #000000;
+}
+
+/* Software Mockup Top Bar */
+.browser-top-bar.software-bar {
+    background: linear-gradient(90deg, rgba(22, 22, 30, 0.98) 0%, rgba(18, 18, 25, 0.98) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.software-app-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 3px 12px;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.software-app-title i {
+    color: #60a5fa;
+    font-size: 0.8rem;
+}
+
+.software-tag-status {
+    background: rgba(96, 165, 250, 0.15) !important;
+    color: #60a5fa !important;
+    border: 1px solid rgba(96, 165, 250, 0.3) !important;
+}
+
+.software-pulse {
+    background: #60a5fa !important;
+    box-shadow: 0 0 8px #60a5fa !important;
+}
+

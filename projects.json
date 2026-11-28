@@ -1,7 +1,61 @@
 [
   {
     "id": "1",
-    "type": "image",
+    "type": "logiciel",
+    "title": "GalaxySoft - Caisse & POS Express",
+    "category": "pos-erp",
+    "tagline": "High-Performance Touch & Barcode Point of Sale",
+    "src": "assets/images/works/galaxysoft-pos.jpg",
+    "video": null
+  },
+  {
+    "id": "2",
+    "type": "logiciel",
+    "title": "GalaxySoft - Facturation & Documents",
+    "category": "pos-erp",
+    "tagline": "Automated B2B/B2C Invoicing & Tax Document Suite",
+    "src": "assets/images/works/galaxysoft-invoice.jpg",
+    "video": null
+  },
+  {
+    "id": "3",
+    "type": "logiciel",
+    "title": "GalaxySoft - Gestion Clients & Crédits",
+    "category": "pos-erp",
+    "tagline": "Client Accounts, Debt Tracking & Credit Limits",
+    "src": "assets/images/works/galaxysoft-clients.png",
+    "video": null
+  },
+  {
+    "id": "4",
+    "type": "logiciel",
+    "title": "GalaxySoft - Stock & Multi-Dépôts",
+    "category": "pos-erp",
+    "tagline": "Multi-Warehouse Inventory & 6-Tier Pricing Engine",
+    "src": "assets/images/works/galaxysoft-stock.jpg",
+    "video": null
+  },
+  {
+    "id": "5",
+    "type": "logiciel",
+    "title": "Kowtinq - Fashion POS",
+    "category": "pos-erp",
+    "tagline": "Next-Gen Apparel POS & Retail Analytics Platform",
+    "src": "assets/images/works/kowtinq-pos.png",
+    "video": null
+  },
+  {
+    "id": "6",
+    "type": "logiciel",
+    "title": "MedCare - Health Platform",
+    "category": "healthtech",
+    "tagline": "Smart Clinic & Patient Health Management Ecosystem",
+    "src": "assets/images/works/medcare-app.png",
+    "video": null
+  },
+  {
+    "id": "7",
+    "type": "website",
     "title": "Zina Mode",
     "category": "ecommerce",
     "tagline": "Luxury Streetwear & Interactive Fashion E-Commerce",
@@ -10,8 +64,8 @@
     "url": "https://zinamode.dz"
   },
   {
-    "id": "2",
-    "type": "image",
+    "id": "8",
+    "type": "website",
     "title": "Taki Deco",
     "category": "ecommerce",
     "tagline": "Modern Oak & Outdoor Living Furniture Catalog",
@@ -20,8 +74,8 @@
     "url": "https://takideco.dz"
   },
   {
-    "id": "3",
-    "type": "image",
+    "id": "9",
+    "type": "website",
     "title": "Caravane Kouini",
     "category": "automotive",
     "tagline": "Bespoke Van Conversions & Adventure Rental Platform",
@@ -30,8 +84,8 @@
     "url": "https://caravanekouini.dz"
   },
   {
-    "id": "4",
-    "type": "image",
+    "id": "10",
+    "type": "website",
     "title": "FestivalHabit",
     "category": "cultural",
     "tagline": "Algerian Traditional Costume National Cultural Festival",
@@ -40,18 +94,18 @@
     "url": "https://festivalhabit.dz"
   },
   {
-    "id": "5",
-    "type": "image",
+    "id": "11",
+    "type": "website",
     "title": "SmartStudyDZ",
     "category": "edtech",
-    "tagline": "Interactive Algerian BAC Prep & Leaderboard Hub",
+    "tagline": "Interactive BAC Learning Platform",
     "src": "assets/images/works/smart-study-dz.jpg",
     "video": "my works/smartStudydz .mp4",
     "url": "https://smartstudydz.com"
   },
   {
-    "id": "6",
-    "type": "image",
+    "id": "12",
+    "type": "website",
     "title": "NAFTAL Events",
     "category": "enterprise",
     "tagline": "Corporate Event Management & Resort Session Portal",
@@ -60,8 +114,8 @@
     "url": "https://events.naftal.dz"
   },
   {
-    "id": "7",
-    "type": "image",
+    "id": "13",
+    "type": "website",
     "title": "Résidences Bouchair",
     "category": "luxury",
     "tagline": "Contemporary Ultra-Luxury Coastal Residences & Suites",
