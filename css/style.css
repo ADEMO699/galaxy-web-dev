@@ -1695,8 +1695,7 @@ html[lang="ar"] .back-to-top {
    ========================================================================== */
 
 .works-hero-section {
-    padding-top: calc(var(--nav-height) + 3.5rem);
-    padding-bottom: 3rem;
+    padding: calc(var(--nav-height) + 2.5rem) 0 1.5rem;
     text-align: center;
     position: relative;
     z-index: 2;
@@ -1749,11 +1748,11 @@ html[lang="ar"] .back-to-top {
 
 /* Filter & Search Bar */
 .works-controls-section {
-    position: relative;
+    position: static !important;
+    top: auto !important;
     z-index: 10;
-    padding: 1.25rem 1.5rem;
-    margin-bottom: 2rem;
-    transition: all 0.3s ease;
+    padding: 0.5rem 1.5rem 1.5rem;
+    margin-bottom: 0;
 }
 
 .works-controls-container {
@@ -1870,7 +1869,7 @@ html[lang="ar"] .works-search-icon {
 
 /* Works Grid */
 .works-grid-section {
-    padding-bottom: 5rem;
+    padding: 0.5rem 0 5rem;
     position: relative;
     z-index: 2;
 }
@@ -2819,12 +2818,12 @@ html[lang="ar"] .works-search-icon {
         font-size: 0.88rem;
     }
 
-    /* Unstick filter bar on mobile so screen height stays clean */
+    /* Filter bar stays static in flow on mobile */
     .works-controls-section {
-        position: relative;
-        top: 0;
-        padding: 0.25rem 1rem 1.25rem;
-        margin-bottom: 0.5rem;
+        position: static !important;
+        top: auto !important;
+        padding: 0.25rem 1rem 1rem;
+        margin-bottom: 0;
     }
 
     .works-controls-container {
@@ -2877,7 +2876,7 @@ html[lang="ar"] .works-search-icon {
     }
 
     .works-grid-section {
-        padding-bottom: 2.5rem;
+        padding: 0.25rem 0 2.5rem;
     }
 
     .works-grid-container {
