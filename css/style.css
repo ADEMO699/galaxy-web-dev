@@ -1749,10 +1749,9 @@ html[lang="ar"] .back-to-top {
 
 /* Filter & Search Bar */
 .works-controls-section {
-    position: sticky;
-    top: calc(var(--nav-height) + 10px);
+    position: relative;
     z-index: 10;
-    padding: 1.25rem 0;
+    padding: 1.25rem 1.5rem;
     margin-bottom: 2rem;
     transition: all 0.3s ease;
 }
@@ -1760,7 +1759,6 @@ html[lang="ar"] .back-to-top {
 .works-controls-container {
     max-width: 1280px;
     margin: 0 auto;
-    padding: 0 1.5rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
